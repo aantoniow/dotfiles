@@ -2,7 +2,7 @@
 #
 echo "this is .zshrc"
 #Dodanie klucza SSH do "sesji" woodpecker
-#ssh-add -K ~/.ssh/id_ed25519
+ssh-add -K ~/.ssh/id_ed25519
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -13,8 +13,7 @@ fi
 
 # If you come from bash you might have to change your $PATH.
 export REQUESTS_CA_BUNDLE=/Users/antek/Documents/woodi_things/auth/authority.pem
-export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/Desktop/sh" #Path to scripts and to setup bonfire properly
-export LC_ALL=en_US.UTF-8
+export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/Desktop/sh" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 export JAVA_HOME=$(/usr/libexec/java_home)
 # Path to your oh-my-zsh installation.
 export TERM="xterm-256color"
@@ -24,13 +23,13 @@ export ECLIPSE_HOME="/Applications/Eclipse.app/Contents/Eclipse"
 export _JAVA_OPTIONS=-Xmx3072m
 export PGPASSFILE="/Users/antek/.pgpass"
 export EDITOR='vim'
-
+#export PAGER="vim -R -u ~/.vimrc_psql -"
 
 #turn on trackpad acceleration
 #defaults write -g com.apple.trackpad.scaling 1
 #turn off mouse acceleration
 #defaults write -g com.apple.mouse.scaling -1
-#change trackpad scaling to have even more settings
+#change trackpad scaling to have even more sensitivity!
 defaults write -g com.apple.trackpad.scaling -float 10.0
 
 
@@ -133,18 +132,29 @@ source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
-#~/.profile aliases
-alias selenium='cd $HOME/project/TestWoodpecker'
-alias wood='cd $HOME/project/Woodpecker'
-alias wood2='cd $HOME/project/Woodpecker_copy/woodpecker'
-alias utils='cd $HOME/project/utilityscripts'
-alias eclim='cd /Applications/Eclipse.app/Contents/Eclipse/eclimd'
+#~/.profile aliases + my global variables
+SELENIUM='/Users/antek/project/TestWoodpecker'
+WOOD='/Users/antek/project/Woodpecker'
+WOOD2='/Users/antek/project/Woodpecker_copy/woodpecker'
+UTILS='/Users/antek/project/utilityscripts'
+ECLIM='/Applications/Eclipse.app/Contents/Eclipse/eclimd'
+BONFIR='/Users/antek/project/utilityscripts/bonfire/'
+DOCK='/Users/antek/project/Woodpecker/woodpecker/dev'
+VISUALVM='/Users/antek/project/visualvm/visualvm_20/bin'
+
+alias selenium='cd $SELENIUM'
+alias wood='cd $WOOD'
+alias wood2='cd $WOOD2'
+alias utils='cd $UTILS'
+alias eclim='cd $ECLIM'
+alias bonfir='cd $BONFIR'
+alias dock='cd $DOCK'
+alias visualvm='cd $VISUALVM'
+
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
 alias l='ls -lAFGh'
 alias ll='ls -gFGh'
-alias bonfir='cd ~/project/utilityscripts/bonfire/'
 alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e name'
-alias visualvm='cd /Users/antek/project/visualvm/visualvm_20/bin'
 
 #database !!!!!!
 #TODO check if it can be used in some kind of querry
@@ -153,9 +163,8 @@ alias dblocal='docker container exec -it wp-postgres psql -d woodpecker -U maco'
 alias dbref='export PAGER="vim -R -u ~/.vimrc_psql -"; psql -h db-test1.prod.woodpecker -U antek.antoniow -d woodpecker'
 alias dblocall='docker container exec -it wp-postgres psql -d logger -U maco'
 alias dbrefl='export PAGER="/usr/bin/less -S"; psql -h db-test1.prod.woodpecker -U antek.antoniow -d logger'
-alias dock='cd /Users/antek/project/Woodpecker/woodpecker/dev'
 alias ax='tmuxinator'
-alias f='find . -ilname'
+alias f=myFind
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
@@ -184,7 +193,7 @@ listening() {
 
 #must have ! włączanie L's theme
 L() {
-    afplay ~/project/fun_things/L\'s\ Theme/Death\ Note\ Soundtrack\ -\ L\'s\ Theme.mp3 &
+    afplay ~/project/fun_things/L\'s\ Theme/Death\ Note\ Soundtrack\ -\ L\'s\ Theme.mp3
 }
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.

@@ -60,21 +60,34 @@ export PS1="\[\e[32;40m\]\u\[\e[m\]@\[\e[32m\]\h\[\e[m\]:\w \[\e[31m\]\`parse_gi
 alias l='ls -lAFGh'
 alias ll='ls -gGh'
 alias lol='tree -LpCh 7' 
-alias wood='cd $HOME/project/Woodpecker'
-alias utils='cd $HOME/project/utilityscripts'
-alias tests='cd $HOME/Documents/tests'
-alias eclim='cd /Applications/Eclipse.app/Contents/Eclipse/eclimd'
-alias selenium='cd $HOME/project/TestWoodpecker'
+
+SELENIUM='/Users/antek/project/TestWoodpecker'
+WOOD='/Users/antek/project/Woodpecker'
+WOOD2='/Users/antek/project/Woodpecker_copy/woodpecker'
+UTILS='/Users/antek/project/utilityscripts'
+ECLIM='/Applications/Eclipse.app/Contents/Eclipse/eclimd'
+BONFIR='/Users/antek/project/utilityscripts/bonfire/'
+DOCK='/Users/antek/project/Woodpecker/woodpecker/dev'
+VISUALVM='/Users/antek/project/visualvm/visualvm_20/bin'
+
+alias selenium='cd $SELENIUM'
+alias wood='cd $WOOD'
+alias wood2='cd $WOOD2'
+alias utils='cd $UTILS'
+alias eclim='cd $ECLIM'
+alias bonfir='cd $BONFIR'
+alias dock='cd $DOCK'
+alias visualvm='cd $VISUALVM'
+
+
 alias ducks='du -csh . | sort -hr | head -n 20'
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
-alias visualvm='cd /Users/antek/project/visualvm/visualvm_20/bin'
 
 #Radka database
 alias dblocal='docker container exec -it wp-postgres psql -d woodpecker -U maco'
 alias dbref='docker container exec -it wp-postgres psql -h db-test1.prod.woodpecker -U antek.antoniow -d woodpecker'
 
 #bonfire
-alias bonfir='cd ~/project/utilityscripts/bonfire/'
 alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e name'
 test -e "${HOME}/.iterm2_shell_integration.bash" && source "${HOME}/.iterm2_shell_integration.bash"
 
@@ -168,7 +181,7 @@ curl -s --header "Authorization:Basic Ojh4d1JFampqaGxBV2tlU210ZDhYNmhDOE8zS0J4b3
 pretty_csv(){
     column -t -s $'\t' -n "$@" | less -F -S -X -K
 }
-#ssh-add -K ~/.ssh/id_ed25519
+ssh-add -K ~/.ssh/id_ed25519
 
 
 
