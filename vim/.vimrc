@@ -3,13 +3,12 @@ set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
 
 Plugin 'VundleVim/Vundle.vim'
-Plugin 'neoformat'
 Plugin 'neoclide/coc.nvim'
+Plugin 'sbdchd/neoformat'
 Plugin 'kien/ctrlp.vim'
 Plugin 'tpope/vim-vinegar'
-"Plugin 'eclim'
 Plugin 'vim-polyglot'
-Plugin 'NLKNguyen/papercolor-theme'
+Plugin 'honza/vim-snippets'
 
 call vundle#end()            " required
 " To ignore plugin indent changes, instead use:
@@ -56,11 +55,11 @@ let g:netrw_browse_split = 2
 let g:netrw_winsize = 25
 set showcmd
 set bg=light "Dark background
-set path=**
+set path=.,**
 set number
 set hlsearch
 set autoindent
-colorscheme PaperColor
+colorscheme solarized
 
 "fix delete key
 ":fixdel
@@ -68,6 +67,17 @@ colorscheme PaperColor
 "remap K
 " bind K to grep word under cursor
 nnoremap K :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
+
+"whos line is that
+"function! Whos() range
+"    !git log -u -L 'a:firstline','a:lastline':%
+"    "echo line('v')
+"endfunction
+"
+""test function
+"function! FirstAndLastLine() range
+"    echo a:firstline, a:lastline
+"endfunction
 
 " The Silver Searcher
 if executable('ag')
