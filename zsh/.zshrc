@@ -14,16 +14,23 @@ fi
 # If you come from bash you might have to change your $PATH.
 export REQUESTS_CA_BUNDLE=/Users/antek/Documents/woodi_things/auth/authority.pem
 export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/Desktop/sh" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
-export JAVA_HOME=$(/usr/libexec/java_home)
+export PATH="$PATH:/usr/local/bin/python3.9"
+#export JAVA_HOME=$(/usr/libexec/java_home)
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-11.0.9.jdk/Contents/Home" #test lsp
 # Path to your oh-my-zsh installation.
 export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
 export PATH="/usr/local/opt/grep/libexec/gnubin:$PATH"
 export ECLIPSE_HOME="/Applications/Eclipse.app/Contents/Eclipse"
-export _JAVA_OPTIONS=-Xmx3072m
+#export _JAVA_OPTIONS=-Xmx3072m
 export PGPASSFILE="/Users/antek/.pgpass"
 export EDITOR='vim'
 #export PAGER="vim -R -u ~/.vimrc_psql -"
+
+# Should set proper colors while in tmux and while not
+export TERM=xterm-256color
+[ -n "$TMUX" ] && export TERM=screen-256color
+
 
 #turn on trackpad acceleration
 #defaults write -g com.apple.trackpad.scaling 1
@@ -141,6 +148,7 @@ ECLIM='/Applications/Eclipse.app/Contents/Eclipse/eclimd'
 BONFIR='/Users/antek/project/utilityscripts/bonfire/'
 DOCK='/Users/antek/project/Woodpecker/woodpecker/dev'
 VISUALVM='/Users/antek/project/visualvm/visualvm_20/bin'
+OFFICE='/Users/antek/project/woodpeckerOffice'
 
 alias selenium='cd $SELENIUM'
 alias wood='cd $WOOD'
@@ -150,6 +158,7 @@ alias eclim='cd $ECLIM'
 alias bonfir='cd $BONFIR'
 alias dock='cd $DOCK'
 alias visualvm='cd $VISUALVM'
+alias office='cd $OFFICE'
 
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
 alias l='ls -lAFGh'
@@ -165,6 +174,8 @@ alias dblocall='docker container exec -it wp-postgres psql -d logger -U maco'
 alias dbrefl='export PAGER="/usr/bin/less -S"; psql -h db-test1.prod.woodpecker -U antek.antoniow -d logger'
 alias ax='tmuxinator'
 alias f=myFind
+alias fr=myRealPath
+alias fzf='fzf --height=10'
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
@@ -198,3 +209,7 @@ L() {
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# Use ~~ as the trigger sequence instead of the default **
+export FZF_COMPLETION_TRIGGER=',,'
