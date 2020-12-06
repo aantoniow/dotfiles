@@ -1,0 +1,16 @@
+{
+    "java": {
+      "java.configuration.runtimes": [
+        {
+          "name": "JavaSE-1.8",
+          "path": "/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home/",
+          "default": true
+        },
+        {
+          "name": "JavaSE-11",
+          "path": "/Library/Java/JavaVirtualMachines/jdk-11.0.9.jdk/Contents/Home/"
+        }
+      ]
+    },
+    "java.format.settings.url": "/Users/antek/.config/coc/extensions/node_modules/redhat.java/eclipse-formatter.xml"
+}
