@@ -176,6 +176,8 @@ alias ax='tmuxinator'
 alias f=myFind
 alias fr=myRealPath
 alias fzf='fzf --height=10'
+alias j8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home"'
+alias j11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-11.0.9.jdk/Contents/Home"'
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
