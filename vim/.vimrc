@@ -45,7 +45,8 @@ set number
 set hlsearch
 set autoindent
 set ignorecase
-set updatetime=70
+set updatetime=500
+set hidden
 colorscheme solarized
 
 

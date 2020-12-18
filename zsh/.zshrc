@@ -15,8 +15,7 @@ fi
 export REQUESTS_CA_BUNDLE=/Users/antek/Documents/woodi_things/auth/authority.pem
 export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/Desktop/sh" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 export PATH="$PATH:/usr/local/bin/python3.9"
-#export JAVA_HOME=$(/usr/libexec/java_home)
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-11.0.9.jdk/Contents/Home" #test lsp
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home"
 # Path to your oh-my-zsh installation.
 export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
