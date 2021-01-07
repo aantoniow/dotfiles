@@ -45,14 +45,19 @@ set number
 set hlsearch
 set autoindent
 set ignorecase
-set updatetime=500
+set updatetime=50
 set hidden
 colorscheme solarized
 
+"experiment with possibly better performance
+set ttyfast
+set lazyredraw
 
-"" rebind K to grep word under cursor
+"" rebind K to grep word under cursor useful without LSP
 "nnoremap K :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
 
+" bind ctrl_l to :noh
+nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 
 ""TODO Testowe funkcje, na sprawdzenie właściciela commit'u-----------------
 ""whos line is that
@@ -138,12 +143,13 @@ command! -nargs=? Fold :call     CocAction('fold', <f-args>)
 command! -nargs=0 OR   :call     CocAction('runCommand', 'editor.action.organizeImport')
 
 ""----------------------------------------------------------------------------
-"" Vimspector Java debugger config
-"nmap <F1> :CocCommand java.debug.vimspector.start<CR>
-"let g:vimspector_enable_mappings = 'VISUAL_STUDIO'
-"
+" Vimspector Java debugger config
+nmap <F1> :CocCommand java.debug.vimspector.start<CR>
+let g:vimspector_enable_mappings = 'VISUAL_STUDIO'
+
 ""----------------------------------------------------------------------------
 " Trying out which-key plugin
 let mapleader=" "
 nnoremap <Space> <Nop>
 source ~/.vim/ftplugin/which-key.vim
+set timeoutlen=500
