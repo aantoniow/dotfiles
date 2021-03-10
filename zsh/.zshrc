@@ -15,7 +15,8 @@ fi
 export REQUESTS_CA_BUNDLE=/Users/antek/Documents/woodi_things/auth/authority.pem
 export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/Desktop/sh" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 export PATH="$PATH:/usr/local/bin/python3.9"
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home"
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"
+export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"
 # Path to your oh-my-zsh installation.
 export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
@@ -147,7 +148,10 @@ ECLIM='/Applications/Eclipse.app/Contents/Eclipse/eclimd'
 BONFIR='/Users/antek/project/utilityscripts/bonfire/'
 DOCK='/Users/antek/project/Woodpecker/woodpecker/dev'
 VISUALVM='/Users/antek/project/visualvm/visualvm_20/bin'
-OFFICE='/Users/antek/project/woodpeckerOffice'
+OFFICE='/Users/antek/project/woodpeckerOffice/office'
+SYNCHRONIZER='/Users/antek/project/woodpeckerSynchronizer/OfficeDataSynchronizer'
+SYSTEM_MAIL_SENDER='/Users/antek/project/woodpeckerSMS/system-mail-sender'
+PIPEDRIVE_SYNCHRONIZER='/Users/antek/project/woodpeckerPipedriveSynchronizer/pipedrivedatasynchronizer'
 
 alias selenium='cd $SELENIUM'
 alias wood='cd $WOOD'
@@ -158,11 +162,14 @@ alias bonfir='cd $BONFIR'
 alias dock='cd $DOCK'
 alias visualvm='cd $VISUALVM'
 alias office='cd $OFFICE'
+alias synchronizer='cd $SYNCHRONIZER'
+alias sms='cd $SYSTEM_MAIL_SENDER'
+alias pipedrivedatasynchronizer='cd $PIPEDRIVE_SYNCHRONIZER'
 
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
 alias l='ls -lAFGh'
 alias ll='ls -gFGh'
-alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e name'
+alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e _id -e name'
 
 #database !!!!!!
 #TODO check if it can be used in some kind of querry
@@ -177,6 +184,13 @@ alias fr=myRealPath
 alias fzf='fzf --height=10'
 alias j8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home"'
 alias j11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-11.0.9.jdk/Contents/Home"'
+alias z8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu8.50.0.51-ca-jdk8.0.275-macosx_x64"'
+alias z7='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu7.44.0.11-ca-jdk7.0.292-macosx_x64"'
+alias z13='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu13.35.51-ca-jdk13.0.5.1-macosx_x64"'
+alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"'
+alias springstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
+
+
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
@@ -187,21 +201,6 @@ for possiblyDir in $UTILS/_*; do
     fi
 done
 
-# Change iterm2 profile. Usage it2prof ProfileName (case sensitive)
-it2prof() {
-    echo -e "\033]50;SetProfile=$1\a"
-}
-
-#Listening, works like netstat -tupln
-listening() {
-    if [ $# -eq 0 ]; then
-        sudo lsof -iTCP -sTCP:LISTEN -n -P
-    elif [ $# -eq 1 ]; then
-        sudo lsof -iTCP -sTCP:LISTEN -n -P | grep -i --color $1
-    else
-        echo "Usage: listening [pattern]"
-    fi
-}
 
 #must have ! włączanie L's theme
 L() {
