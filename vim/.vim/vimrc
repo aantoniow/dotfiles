@@ -14,6 +14,7 @@ Plugin 'tpope/vim-vinegar'
 Plugin 'vim-polyglot'
 Plugin 'neoclide/coc.nvim'
 Plugin 'honza/vim-snippets'
+Plugin 'SirVer/ultisnips'
 Plugin 'junegunn/fzf.vim'
 Plugin 'tpope/vim-fugitive'
 Plugin 'mhinz/vim-signify'
@@ -48,10 +49,20 @@ set ignorecase
 set updatetime=50
 set hidden
 colorscheme solarized
+set scrolloff=5 "offset after jump (high=middle screen)
 
 "experiment with possibly better performance
 set ttyfast
 set lazyredraw
+
+
+"unlearn hjkl
+"noremap jj <nop>
+"noremap kk <nop>
+noremap hh <nop>
+noremap ll <nop>
+
+
 
 "" rebind K to grep word under cursor useful without LSP
 "nnoremap K :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
@@ -75,6 +86,8 @@ nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 ""Map FZF to ctrlp
 nmap <C-P> :FZF<CR>
 let g:fzf_layout = { 'down': '20%' }
+""Im testing whether I can filter out '.class' files
+let $FZF_DEFAULT_COMMAND = 'ag -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
 
 "" The Silver Searcher config ------------------------------------------------
