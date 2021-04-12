@@ -9,12 +9,13 @@ call vundle#begin()
 
 
 Plugin 'VundleVim/Vundle.vim'
-Plugin 'sbdchd/neoformat'
+"Plugin 'sbdchd/neoformat'
 Plugin 'tpope/vim-vinegar'
-Plugin 'vim-polyglot'
+"Plugin 'sheerun/vim-polyglot'
+Plugin 'uiiaoo/java-syntax.vim'
 Plugin 'neoclide/coc.nvim'
-Plugin 'honza/vim-snippets'
-Plugin 'SirVer/ultisnips'
+"Plugin 'honza/vim-snippets'
+"Plugin 'SirVer/ultisnips'
 Plugin 'junegunn/fzf.vim'
 Plugin 'tpope/vim-fugitive'
 Plugin 'mhinz/vim-signify'
@@ -50,6 +51,7 @@ set updatetime=50
 set hidden
 colorscheme solarized
 set scrolloff=5 "offset after jump (high=middle screen)
+set nocompatible "polyglot requested that option
 
 "experiment with possibly better performance
 set ttyfast
@@ -59,8 +61,8 @@ set lazyredraw
 "unlearn hjkl
 "noremap jj <nop>
 "noremap kk <nop>
-noremap hh <nop>
-noremap ll <nop>
+"noremap hh <nop>
+noremap l <nop>
 
 
 
@@ -70,33 +72,19 @@ noremap ll <nop>
 " bind ctrl_l to :noh
 nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 
-""TODO Testowe funkcje, na sprawdzenie właściciela commit'u-----------------
-""whos line is that
-"function! Whos() range
-"    !git log -u -L 'a:firstline','a:lastline':%
-"    "echo line('v')
-"endfunction
-"
-""test function
-"function! FirstAndLastLine() range
-"    echo a:firstline, a:lastline
-"endfunction
-
 ""FZF config------------------------------------------------------------------
 ""Map FZF to ctrlp
 nmap <C-P> :FZF<CR>
+nmap l :Buffers<CR>
 let g:fzf_layout = { 'down': '20%' }
 ""Im testing whether I can filter out '.class' files
 let $FZF_DEFAULT_COMMAND = 'ag -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
-
 
 "" The Silver Searcher config ------------------------------------------------
 if executable('ag')
   " Use ag over grep
   set grepprg=ag\ --java\ --ruby\ --python\ --nogroup\ --nocolor
 endif
-
-
 
 ""Vim - snippets--------------------------------------------------------------
 "" Use <C-l> for trigger snippet expand.
@@ -118,7 +106,6 @@ imap <C-j> <Plug>(coc-snippets-expand-jump)
 xmap <leader>x  <Plug>(coc-convert-snippet)
 ""end of Vim -snippets
 
-
 ""----------------------------------------------------------------------
 "" COC remapping
 ""
@@ -132,6 +119,8 @@ nmap <silent> gd <Plug>(coc-definition)
 nmap <silent> gy <Plug>(coc-type-definition)
 nmap <silent> gi <Plug>(coc-implementation)
 nmap <silent> gr <Plug>(coc-references)
+nmap <silent> <C-F> :Format<CR>
+nmap <silent> <C-B> :OR<CR>
 
 "" Use K to show documentation in preview window.
 nnoremap <silent> K :call <SID>show_documentation()<CR>
