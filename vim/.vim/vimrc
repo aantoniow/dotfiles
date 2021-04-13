@@ -1,3 +1,4 @@
+
 "set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
 
@@ -147,7 +148,7 @@ command! -nargs=0 OR   :call     CocAction('runCommand', 'editor.action.organize
 ""----------------------------------------------------------------------------
 " Vimspector Java debugger config
 nmap <F1> :CocCommand java.debug.vimspector.start<CR>
-let g:vimspector_enable_mappings = 'VISUAL_STUDIO'
+"let g:vimspector_enable_mappings = 'VISUAL_STUDIO'
 
 ""----------------------------------------------------------------------------
 " Trying out which-key plugin
