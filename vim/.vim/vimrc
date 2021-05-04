@@ -23,6 +23,7 @@ Plugin 'mhinz/vim-signify'
 Plugin 'tpope/vim-surround'
 Plugin 'puremourning/vimspector'
 Plugin 'liuchengxu/vim-which-key'
+Plugin 'antoinemadec/coc-fzf'
 
 call vundle#end()            " required
 
@@ -48,7 +49,7 @@ set number
 set hlsearch
 set autoindent
 set ignorecase
-set updatetime=50
+set updatetime=100
 set hidden
 colorscheme solarized
 set scrolloff=5 "offset after jump (high=middle screen)
@@ -155,4 +156,5 @@ nmap <F1> :CocCommand java.debug.vimspector.start<CR>
 let mapleader=" "
 nnoremap <Space> <Nop>
 source ~/.vim/ftplugin/which-key.vim
-set timeoutlen=500
+set timeoutlen=1500
+

@@ -193,6 +193,7 @@ alias z7='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu7.44.0.11-ca-j
 alias z13='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu13.35.51-ca-jdk13.0.5.1-macosx_x64"'
 alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"'
 alias springstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
+alias springdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
 
 
 
