@@ -49,7 +49,7 @@ set number
 set hlsearch
 set autoindent
 set ignorecase
-set updatetime=100
+set updatetime=300
 set hidden
 colorscheme solarized
 set scrolloff=5 "offset after jump (high=middle screen)
@@ -58,6 +58,7 @@ set nocompatible "polyglot requested that option
 "experiment with possibly better performance
 set ttyfast
 set lazyredraw
+set wrap! "turn off word wrapping
 
 
 "unlearn hjkl
@@ -156,5 +157,11 @@ nmap <F1> :CocCommand java.debug.vimspector.start<CR>
 let mapleader=" "
 nnoremap <Space> <Nop>
 source ~/.vim/ftplugin/which-key.vim
-set timeoutlen=1500
+set timeoutlen=200
 
+
+"testing colorscheme
+set t_Co=256
+
+"testing omnicomplete
+set omnifunc=syntaxcomplete#Complete
