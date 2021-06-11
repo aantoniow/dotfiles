@@ -39,7 +39,10 @@ export TERM=xterm-256color
 #change trackpad scaling to have even more sensitivity!
 defaults write -g com.apple.trackpad.scaling -float 10.0
 
-
+#set sublimetext as default text editor
+defaults write com.apple.LaunchServices/com.apple.launchservices.secure \
+    LSHandlers -array-add \
+    '{LSHandlerContentType=public.plain-text;LSHandlerRoleAll=com.sublimetext.3;}'
 
 
 # Set name of the theme to load --- if set to "random", it will
@@ -154,6 +157,8 @@ SYNCHRONIZER='/Users/antek/project/woodpeckerSynchronizer/OfficeDataSynchronizer
 SYSTEM_MAIL_SENDER='/Users/antek/project/woodpeckerSMS/system-mail-sender'
 PIPEDRIVE_SYNCHRONIZER='/Users/antek/project/woodpeckerPipedriveSynchronizer/pipedrivedatasynchronizer'
 WPK8S='/Users/antek/project/wpk8s/wp-k8s'
+APIV2='/Users/antek/project/woodpeckerApiv2/woodpecker-rest-api'
+PLM='/Users/antek/project/woodpeckerPLM/promo-links-manager'
 
 alias selenium='cd $SELENIUM'
 alias wood='cd $WOOD'
@@ -169,6 +174,8 @@ alias synchronizer='cd $SYNCHRONIZER'
 alias sms='cd $SYSTEM_MAIL_SENDER'
 alias pipedrivedatasynchronizer='cd $PIPEDRIVE_SYNCHRONIZER'
 alias wpk8s='cd $WPK8S'
+alias apiv2='cd $APIV2'
+alias plm='cd $PLM'
 
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
 alias l='ls -lAFGh'
