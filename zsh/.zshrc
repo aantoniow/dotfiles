@@ -37,7 +37,7 @@ export TERM=xterm-256color
 #turn off mouse acceleration
 #defaults write -g com.apple.mouse.scaling -1
 #change trackpad scaling to have even more sensitivity!
-defaults write -g com.apple.trackpad.scaling -float 10.0
+defaults write -g com.apple.trackpad.scaling -float 13.0
 
 #set sublimetext as default text editor
 defaults write com.apple.LaunchServices/com.apple.launchservices.secure \
@@ -152,12 +152,13 @@ BONFIR='/Users/antek/project/utilityscripts/bonfire/'
 DOCK='/Users/antek/project/Woodpecker/woodpecker/dev'
 VISUALVM='/Users/antek/project/visualvm/visualvm_20/bin'
 OFFICE='/Users/antek/project/woodpeckerOffice/office'
+OFFICE2='/Users/antek/project/woodpeckerOffice/office2'
 IAM='/Users/antek/project/woodpeckerIAM/iam'
 SYNCHRONIZER='/Users/antek/project/woodpeckerSynchronizer/OfficeDataSynchronizer'
 SYSTEM_MAIL_SENDER='/Users/antek/project/woodpeckerSMS/system-mail-sender'
 PIPEDRIVE_SYNCHRONIZER='/Users/antek/project/woodpeckerPipedriveSynchronizer/pipedrivedatasynchronizer'
 WPK8S='/Users/antek/project/wpk8s/wp-k8s'
-APIV2='/Users/antek/project/woodpeckerApiv2/woodpecker-rest-api'
+WRA='/Users/antek/project/woodpeckerApiv2/woodpecker-rest-api'
 PLM='/Users/antek/project/woodpeckerPLM/promo-links-manager'
 
 alias selenium='cd $SELENIUM'
@@ -169,12 +170,13 @@ alias bonfir='cd $BONFIR'
 alias dock='cd $DOCK'
 alias visualvm='cd $VISUALVM'
 alias office='cd $OFFICE'
+alias office2='cd $OFFICE2'
 alias iam='cd $IAM'
 alias synchronizer='cd $SYNCHRONIZER'
 alias sms='cd $SYSTEM_MAIL_SENDER'
 alias pipedrivedatasynchronizer='cd $PIPEDRIVE_SYNCHRONIZER'
 alias wpk8s='cd $WPK8S'
-alias apiv2='cd $APIV2'
+alias wra='cd $WRA'
 alias plm='cd $PLM'
 
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'

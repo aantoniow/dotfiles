@@ -36,7 +36,7 @@ colors:
 font:
   use_thin_strokes: true
   # The size to use.
-  size: 13
+  size: 15
   # The normal (roman) font face to use.
   normal:
     family: Code New Roman
