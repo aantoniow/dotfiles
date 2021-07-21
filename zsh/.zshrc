@@ -195,14 +195,13 @@ alias ax='tmuxinator'
 alias f=myFind
 alias fr=myRealPath
 alias fzf='fzf --height=10'
-alias j8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home"'
-alias j11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-11.0.9.jdk/Contents/Home"'
-alias z8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu8.50.0.51-ca-jdk8.0.275-macosx_x64"'
-alias z7='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu7.44.0.11-ca-jdk7.0.292-macosx_x64"'
-alias z13='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu13.35.51-ca-jdk13.0.5.1-macosx_x64"'
-alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"'
+alias j8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu8.56.0.23-ca-jdk8.0.302-macosx_aarch64"'
+alias j11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"'
+alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"'
 alias springstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
 alias springdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
+alias vim='/usr/local/bin/vim'
+alias vimdiff='usr/local/bin/vimdiff'
 
 
 
