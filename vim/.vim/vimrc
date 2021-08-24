@@ -1,4 +1,3 @@
-
 "set the runtime path to include Vundle and initialize
 set rtp+=~/.vim/bundle/Vundle.vim
 
@@ -7,24 +6,19 @@ set rtp+=/usr/local/opt/fzf
 
 call vundle#begin()
 
-
-
 Plugin 'VundleVim/Vundle.vim'
-"Plugin 'sbdchd/neoformat'
 Plugin 'tpope/vim-vinegar'
-"Plugin 'sheerun/vim-polyglot'
 Plugin 'uiiaoo/java-syntax.vim'
-Plugin 'neoclide/coc.nvim'
-"Plugin 'honza/vim-snippets'
-"Plugin 'SirVer/ultisnips'
 Plugin 'junegunn/fzf.vim'
 Plugin 'tpope/vim-fugitive'
 Plugin 'mhinz/vim-signify'
 Plugin 'tpope/vim-surround'
 Plugin 'puremourning/vimspector'
 Plugin 'liuchengxu/vim-which-key'
+Plugin 'neoclide/coc.nvim'
 Plugin 'antoinemadec/coc-fzf'
-
+Plugin 'justinmk/vim-sneak'
+Plugin 'tpope/vim-dispatch'
 call vundle#end()            " required
 
 " My Configuration
@@ -52,6 +46,11 @@ set ignorecase
 set updatetime=100
 set hidden
 colorscheme solarized
+
+"Testing transparent background
+"set bg=dark
+"autocmd vimenter * hi Normal guibg=NONE ctermbg=NONE
+
 set scrolloff=5 "offset after jump (high=middle screen)
 set nocompatible "polyglot requested that option
 
@@ -60,52 +59,49 @@ set ttyfast
 set lazyredraw
 set wrap! "turn off word wrapping
 
-
 "unlearn hjkl
 "noremap jj <nop>
 "noremap kk <nop>
 "noremap hh <nop>
 noremap l <nop>
 
-
-
 "" rebind K to grep word under cursor useful without LSP
 "nnoremap K :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
 
-" bind ctrl_l to :noh
+" bind ctrl_l to :noh (refresh)
 nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 
-""FZF config------------------------------------------------------------------
-""Map FZF to ctrlp
+"FZF config------------------------------------------------------------------
+"Map FZF to ctrlp
 nmap <C-P> :FZF<CR>
 nmap l :Buffers<CR>
 let g:fzf_layout = { 'down': '20%' }
-""Im testing whether I can filter out '.class' files
+"Im testing whether I can filter out '.class' files
 let $FZF_DEFAULT_COMMAND = 'ag -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
-"" The Silver Searcher config ------------------------------------------------
+" The Silver Searcher config ------------------------------------------------
 if executable('ag')
   " Use ag over grep
   set grepprg=ag\ --java\ --ruby\ --python\ --nogroup\ --nocolor
 endif
 
-""Vim - snippets--------------------------------------------------------------
-"" Use <C-l> for trigger snippet expand.
+"Vim - coc snippets--------------------------------------------------------------
+" Use <C-l> for trigger snippet expand.
 imap <C-l> <Plug>(coc-snippets-expand)
 
-"" Use <C-j> for select text for visual placeholder of snippet.
+" Use <C-j> for select text for visual placeholder of snippet.
 vmap <C-j> <Plug>(coc-snippets-select)
 
-"" Use <C-j> for jump to next placeholder, it's default of coc.nvim
+" Use <C-j> for jump to next placeholder, it's default of coc.nvim
 let g:coc_snippet_next = '<c-j>'
 
-"" Use <C-k> for jump to previous placeholder, it's default of coc.nvim
+" Use <C-k> for jump to previous placeholder, it's default of coc.nvim
 let g:coc_snippet_prev = '<c-k>'
 
-"" Use <C-j> for both expand and jump (make expand higher priority.)
+" Use <C-j> for both expand and jump (make expand higher priority.)
 imap <C-j> <Plug>(coc-snippets-expand-jump)
 
-"" Use <leader>x for convert visual selected code to snippet
+" Use <leader>x for convert visual selected code to snippet
 xmap <leader>x  <Plug>(coc-convert-snippet)
 """end of Vim -snippets
 
@@ -119,6 +115,7 @@ nmap <silent> ]g <Plug>(coc-diagnostic-next)
 
 "" GoTo code navigation.
 nmap <silent> gd <Plug>(coc-definition)
+nmap <silent> gD <Plug>(coc-declaration)
 nmap <silent> gy <Plug>(coc-type-definition)
 nmap <silent> gi <Plug>(coc-implementation)
 nmap <silent> gr <Plug>(coc-references)
