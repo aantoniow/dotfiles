@@ -2,7 +2,10 @@
 #
 echo "this is .zshrc"
 #Dodanie klucza SSH do "sesji" woodpecker
-ssh-add -K ~/.ssh/id_ed25519
+#ssh-add -k ~/.ssh/id_ed25519
+
+alias sshwood='ssh-add -k ~/.ssh/id_ed25519'
+alias sshgit='ssh-add -k ~/.ssh/my_git/my_priv_git'
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
