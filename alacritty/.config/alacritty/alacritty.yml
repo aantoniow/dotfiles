@@ -32,11 +32,14 @@ colors:
     cyan:    '0x93a1a1'
     white:   '0xfdf6e3'
 
+
+      #background_opacity: 0.9
+
 # Font configuration (changes require restart)
 font:
-  use_thin_strokes: false
+  use_thin_strokes: true
   # The size to use.
-  size: 13
+  size: 12
   # The normal (roman) font face to use.
   normal:
     family: 'SF Mono'
@@ -60,3 +63,16 @@ shell:
   args:
     - --login
 
+  # Window decorations
+  #
+  # Values for `decorations`:
+  #     - full: Borders and title bar
+  #     - none: Neither borders nor title bar
+  #
+  # Values for `decorations` (macOS only):
+  #     - transparent: Title bar, transparent background and title bar buttons
+  #     - buttonless: Title bar, transparent background and no title bar buttons
+  decorations: none
+
+key_bindings:
+  - { key: Return,          mods: Command,                    action: ToggleSimpleFullscreen }

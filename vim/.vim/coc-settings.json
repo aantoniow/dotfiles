@@ -1,17 +1,33 @@
 {
-    "java": {
-      "java.configuration.runtimes": [
-        {
-          "name": "zulu15",
-          "path": "/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64",
-          "default":"true"
-        },
-        {
-          "name": "java8",
-          "path": "/Library/Java/JavaVirtualMachines/jdk1.8.0_201.jdk/Contents/Home",
-        }
-      ]
+    "bash": {
+        "command": "bash-language-server",
+        "args": ["start"],
+        "filetypes": ["sh"],
+        "ignoredRootPaths": ["~"]
     },
-    "java.format.settings.url": "/Users/antek/.config/coc/extensions/node_modules/redhat.java/eclipse-formatter.xml",
-     "java.jdt.ls.vmargs": "-javaagent:/Library/Java/JavaVirtualMachines/lombok.jar" 
+    "java": {
+        "java.configuration.runtimes": [
+            {
+                "name": "java16",
+                "path": "/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64",
+                "default":"true"
+            },
+            {
+                "name": "java15",
+                "path": "/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
+            },
+            {
+                "name": "java11",
+                "path": "/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"
+            }
+
+        ]
+    },
+    "java.format.settings.url": "/Users/antek/.config/coc/extensions/node_modules/coc-java/formatters/eclipse-formatter.xml",
+    "java.jdt.ls.vmargs": "-javaagent:/usr/local/share/lombok.jar",
+    "codeLens.enable": true,
+    "java.referencesCodeLens.enabled": true,
+    "coc.preferences.extensionUpdateCheck": "daily",
+    "java.errors.incompleteClasspath.severity": "ignore"
+
 }

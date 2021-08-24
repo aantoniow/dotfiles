@@ -11,12 +11,16 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# If you come from bash you might have to change your $PATH.
-export REQUESTS_CA_BUNDLE=/Users/antek/Documents/woodi_things/auth/authority.pem
-export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/Desktop/sh" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
-export PATH="$PATH:/usr/local/bin/python3.9"
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"
-export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu15.28.51-ca-jdk15.0.1-macosx_x64"
+export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/project/sh_files/" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
+export PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:$PATH"
+export REQUESTS_CA_BUNDLE="/Users/antek/Documents/wood_thing/authority.pem"
+
+#export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
+#export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
+
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"
+export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"
+
 # Path to your oh-my-zsh installation.
 export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
@@ -37,7 +41,7 @@ export TERM=xterm-256color
 #turn off mouse acceleration
 #defaults write -g com.apple.mouse.scaling -1
 #change trackpad scaling to have even more sensitivity!
-defaults write -g com.apple.trackpad.scaling -float 13.0
+defaults write -g com.apple.trackpad.scaling -float 15.0
 
 #set sublimetext as default text editor
 defaults write com.apple.LaunchServices/com.apple.launchservices.secure \
@@ -115,7 +119,6 @@ plugins=(git
 	docker)
 
 source $ZSH/oh-my-zsh.sh
-source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -143,38 +146,32 @@ source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
 #~/.profile aliases + my global variables
-SELENIUM='/Users/antek/project/TestWoodpecker'
-WOOD='/Users/antek/project/Woodpecker'
-WOOD2='/Users/antek/project/Woodpecker_copy/woodpecker'
+WOOD='/Users/antek/project/woodpecker'
 UTILS='/Users/antek/project/utilityscripts'
-ECLIM='/Applications/Eclipse.app/Contents/Eclipse/eclimd'
 BONFIR='/Users/antek/project/utilityscripts/bonfire/'
-DOCK='/Users/antek/project/Woodpecker/woodpecker/dev'
-VISUALVM='/Users/antek/project/visualvm/visualvm_20/bin'
-OFFICE='/Users/antek/project/woodpeckerOffice/office'
-OFFICE2='/Users/antek/project/woodpeckerOffice/office2'
-IAM='/Users/antek/project/woodpeckerIAM/iam'
-SYNCHRONIZER='/Users/antek/project/woodpeckerSynchronizer/OfficeDataSynchronizer'
-SYSTEM_MAIL_SENDER='/Users/antek/project/woodpeckerSMS/system-mail-sender'
-PIPEDRIVE_SYNCHRONIZER='/Users/antek/project/woodpeckerPipedriveSynchronizer/pipedrivedatasynchronizer'
-WPK8S='/Users/antek/project/wpk8s/wp-k8s'
-WRA='/Users/antek/project/woodpeckerApiv2/woodpecker-rest-api'
-PLM='/Users/antek/project/woodpeckerPLM/promo-links-manager'
+DOCK='/Users/antek/project/woodpecker/woodpecker/dev'
+OMNI='/Users/antek/project/woodpecker/woodpecker/dev/omni-compose'
+DOCK2='/Users/antek/project/office/dev/docker'
+OFFICE='/Users/antek/project/office'
+IAM='/Users/antek/project/iam'
+ODS='/Users/antek/project/OfficeDataSynchronizer'
+SMS='/Users/antek/project/system-mail-sender'
+PDS='/Users/antek/project/pipedrivedatasynchronizer'
+WPK8S='/Users/antek/project/wp-k8s'
+WRA='/Users/antek/project/woodpecker-rest-api'
+PLM='/Users/antek/project/promo-links-manager'
 
-alias selenium='cd $SELENIUM'
 alias wood='cd $WOOD'
-alias wood2='cd $WOOD2'
 alias utils='cd $UTILS'
-alias eclim='cd $ECLIM'
 alias bonfir='cd $BONFIR'
 alias dock='cd $DOCK'
-alias visualvm='cd $VISUALVM'
+alias omni='cd $OMNI'
+alias dock2='cd $DOCK2'
 alias office='cd $OFFICE'
-alias office2='cd $OFFICE2'
 alias iam='cd $IAM'
-alias synchronizer='cd $SYNCHRONIZER'
-alias sms='cd $SYSTEM_MAIL_SENDER'
-alias pipedrivedatasynchronizer='cd $PIPEDRIVE_SYNCHRONIZER'
+alias ods='cd $ODS'
+alias sms='cd $SMS'
+alias pds='cd $PDS'
 alias wpk8s='cd $WPK8S'
 alias wra='cd $WRA'
 alias plm='cd $PLM'
@@ -184,40 +181,39 @@ alias l='ls -lAFGh'
 alias ll='ls -gFGh'
 alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e _id -e name'
 
-#database !!!!!!
-#TODO check if it can be used in some kind of querry
-alias dblocal='docker container exec -it wp-postgres psql -d woodpecker -U maco'
-#alias dbref='export PAGER="/usr/bin/less -S"; psql -h db-test1.prod.woodpecker -U antek.antoniow -d woodpecker'
-alias dbref='export PAGER="vim -R -u ~/.vimrc_psql -"; psql -h db-test1.prod.woodpecker -U antek.antoniow -d woodpecker'
-alias dblocall='docker container exec -it wp-postgres psql -d logger -U maco'
-alias dbrefl='export PAGER="/usr/bin/less -S"; psql -h db-test1.prod.woodpecker -U antek.antoniow -d logger'
 alias ax='tmuxinator'
-alias f=myFind
-alias fr=myRealPath
 alias fzf='fzf --height=10'
 alias j8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu8.56.0.23-ca-jdk8.0.302-macosx_aarch64"'
 alias j11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"'
 alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"'
-alias springstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
-alias springdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
+alias z16='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"'
+alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
+alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
+alias dcu1='cd $DOCK && docker-compose up -d && sleep 1 && cd -'
+alias dcu2='cd $DOCK2 && docker-compose up -d && sleep 1 && cd -'
+alias dcs1='cd $DOCK && docker-compose stop && sleep 1 && cd -'
+alias dcs2='cd $DOCK2 && docker-compose stop && sleep 1 && cd -'
 alias vim='/usr/local/bin/vim'
 alias vimdiff='usr/local/bin/vimdiff'
-
-
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
 
-for possiblyDir in $UTILS/_*; do
+for possiblyDir in "$UTILS"/_*; do
     if [[ -d "$possiblyDir" && ! -L "$possiblyDir" ]]; then
-        source $possiblyDir/*
+        source "$possiblyDir"/*
     fi
 done
 
+# Java LSP settings
+export JAR="/usr/local/share/eclipse-jdt-lsp/plugins/org.eclipse.jdt.launching.macosx_3.4.600.v20210323-0524.jar"
+export JDTLS_CONFIG="/usr/local/share/eclipse-jdt-lsp/config_mac/config.ini"
+#export GRADLE_HOME=$HOME/gradle
+#export WORKSPACE=$HOME/workspace
 
 #must have ! włączanie L's theme
 L() {
-    afplay ~/project/fun_things/L\'s\ Theme/Death\ Note\ Soundtrack\ -\ L\'s\ Theme.mp3
+    afplay -q 1 ~/Documents/books/funThingsy/L\'s\ Theme/Death\ Note\ Soundtrack\ -\ L\'s\ Theme.mp3
 }
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
