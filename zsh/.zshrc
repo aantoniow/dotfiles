@@ -4,8 +4,8 @@ echo "this is .zshrc"
 #Dodanie klucza SSH do "sesji" woodpecker
 #ssh-add -k ~/.ssh/id_ed25519
 
-alias sshwood='ssh-add -k ~/.ssh/id_ed25519'
-alias sshgit='ssh-add -k ~/.ssh/my_git/my_priv_git'
+#alias sshwood='ssh-add -k ~/.ssh/id_ed25519'
+#alias sshgit='ssh-add -k ~/.ssh/my_git/my_priv_git'
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -14,8 +14,14 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+
+#Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
+#If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
+#  PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
+
 export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/project/sh_files/" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 export PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:$PATH"
+export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
 export REQUESTS_CA_BUNDLE="/Users/antek/Documents/wood_thing/authority.pem"
 
 #export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
@@ -44,7 +50,7 @@ export TERM=xterm-256color
 #turn off mouse acceleration
 #defaults write -g com.apple.mouse.scaling -1
 #change trackpad scaling to have even more sensitivity!
-defaults write -g com.apple.trackpad.scaling -float 15.0
+#defaults write -g com.apple.trackpad.scaling -float 15.0
 
 #set sublimetext as default text editor
 defaults write com.apple.LaunchServices/com.apple.launchservices.secure \
@@ -163,6 +169,10 @@ PDS='/Users/antek/project/pipedrivedatasynchronizer'
 WPK8S='/Users/antek/project/wp-k8s'
 WRA='/Users/antek/project/woodpecker-rest-api'
 PLM='/Users/antek/project/promo-links-manager'
+DOTFILES='/Users/antek/dotfiles'
+MPM='/Users/antek/project/mail-proxy-manager'
+WWORKER='/Users/antek/project/warm-up/warm-up-worker'
+WCORE='/Users/antek/project/warm-up/warm-up-core'
 
 alias wood='cd $WOOD'
 alias utils='cd $UTILS'
@@ -178,10 +188,17 @@ alias pds='cd $PDS'
 alias wpk8s='cd $WPK8S'
 alias wra='cd $WRA'
 alias plm='cd $PLM'
+alias dotfil='cd $DOTFILES'
+alias mpm='cd $MPM'
+alias wcore='cd $WCORE'
+alias wworker='cd $WWORKER'
+alias checkCore='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-core) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
+alias checkWorker='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-worker) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
 
 alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
-alias l='ls -lAFGh'
-alias ll='ls -gFGh'
+alias l='ls -lAFGh --color=auto'
+alias ll='ls -gFGh --color=auto'
+alias lg='ls -lAFGh | grep -v $1'
 alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e _id -e name'
 
 alias ax='tmuxinator'
@@ -198,6 +215,10 @@ alias dcs1='cd $DOCK && docker-compose stop && sleep 1 && cd -'
 alias dcs2='cd $DOCK2 && docker-compose stop && sleep 1 && cd -'
 alias vim='/usr/local/bin/vim'
 alias vimdiff='usr/local/bin/vimdiff'
+alias copies='cd ~/project/woodpecker_copies/'
+
+alias nnight="sed -i .log 's/colors: \*light/colors: \*dark/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias dday="sed -i .log 's/colors: \*dark/colors: \*light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
@@ -214,10 +235,16 @@ export JDTLS_CONFIG="/usr/local/share/eclipse-jdt-lsp/config_mac/config.ini"
 #export GRADLE_HOME=$HOME/gradle
 #export WORKSPACE=$HOME/workspace
 
+
 #must have ! włączanie L's theme
 L() {
     afplay -q 1 ~/Documents/books/funThingsy/L\'s\ Theme/Death\ Note\ Soundtrack\ -\ L\'s\ Theme.mp3
 }
+
+
+#kubectl, k8s, kubernetes completion
+source <(kubectl completion zsh)
+alias k='kubectl'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

@@ -19,6 +19,7 @@ Plugin 'neoclide/coc.nvim'
 Plugin 'antoinemadec/coc-fzf'
 Plugin 'justinmk/vim-sneak'
 Plugin 'tpope/vim-dispatch'
+Plugin 'SirVer/ultisnips'
 call vundle#end()            " required
 
 " My Configuration
@@ -37,15 +38,20 @@ let g:netrw_banner = 0
 let g:netrw_liststyle = 3
 let g:netrw_browse_split = 2
 set showcmd
-set bg=light "Dark background
 set path=.,**
 set number
 set hlsearch
+set incsearch
 set autoindent
 set ignorecase
-set updatetime=100
+set updatetime=500
 set hidden
+"colorscheme solarized
 colorscheme solarized
+set bg=light
+
+"testing inverted cursor
+highlight Visual cterm=reverse ctermbg=NONE
 
 "Testing transparent background
 "set bg=dark
@@ -65,8 +71,23 @@ set wrap! "turn off word wrapping
 "noremap hh <nop>
 noremap l <nop>
 
-"" rebind K to grep word under cursor useful without LSP
-"nnoremap K :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
+"godsend mappings :d
+"mappings for selection and then after indent > or <, it keeps selection 
+vmap > >gv
+vmap < <gv
+
+"qq to start recording, big Q to instantly play that recording (and it kills
+":Ex mode
+nnoremap Q @q
+
+"cnext cprev cfirst clast
+nnoremap ]q :cnext<cr>
+nnoremap [q :cprev<cr>
+nnoremap ]Q :clast<cr>
+nnoremap [Q :cfirst<cr>
+
+" rebind H to grep word under cursor useful without LSP
+nnoremap h :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
 
 " bind ctrl_l to :noh (refresh)
 nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
@@ -75,14 +96,15 @@ nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 "Map FZF to ctrlp
 nmap <C-P> :FZF<CR>
 nmap l :Buffers<CR>
-let g:fzf_layout = { 'down': '20%' }
+let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
   " Use ag over grep
-  set grepprg=ag\ --java\ --ruby\ --python\ --nogroup\ --nocolor
+  set grepprg=ag\ --vimgrep\ $*
+  set grepformat=%f:%l:%c:%m
 endif
 
 "Vim - coc snippets--------------------------------------------------------------
@@ -103,6 +125,15 @@ imap <C-j> <Plug>(coc-snippets-expand-jump)
 
 " Use <leader>x for convert visual selected code to snippet
 xmap <leader>x  <Plug>(coc-convert-snippet)
+
+" use <C-b> <C-f> to scroll documentation
+nnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
+nnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
+inoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(1)\<cr>" : "\<Right>"
+inoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? "\<c-r>=coc#float#scroll(0)\<cr>" : "\<Left>"
+vnoremap <silent><nowait><expr> <C-f> coc#float#has_scroll() ? coc#float#scroll(1) : "\<C-f>"
+vnoremap <silent><nowait><expr> <C-b> coc#float#has_scroll() ? coc#float#scroll(0) : "\<C-b>"
+
 """end of Vim -snippets
 
 ""----------------------------------------------------------------------
@@ -155,6 +186,38 @@ let mapleader=" "
 nnoremap <Space> <Nop>
 source ~/.vim/ftplugin/which-key.vim
 set timeoutlen=200
+
+" Trigger configuration. You need to change this to something other than <tab>
+" if you use one of the following:
+" - https://github.com/Valloric/YouCompleteMe
+" - https://github.com/nvim-lua/completion-nvim
+let g:UltiSnipsExpandTrigger="<tab>"
+"let g:UltiSnipsJumpForwardTrigger="<c-b>"
+"let g:UltiSnipsJumpBackwardTrigger="<c-z>"
+
+" If you want :UltiSnipsEdit to split your window.
+let g:UltiSnipsEditSplit="vertical"
+
+"autocmd BufNewFile *.sh 0r ~/.vim/templates/skeleton.sh
+"autocmd BufNewFile *.java 0r ~/.vim/templates/skeleton.java
+augroup templates
+  au!
+  " read in template files
+  autocmd BufNewFile *.* silent! execute '0r $HOME/.vim/templates/skeleton.'.expand("<afile>:e")
+augroup END
+
+""----------------------------------------------------------------------------
+
+" Search in all currently opened buffers
+function! ClearQuickfixList()
+  call setqflist([])
+endfunction
+function! Vimgrepall(pattern)
+  call ClearQuickfixList()
+  exe 'bufdo vimgrepadd ' . a:pattern . ' %'
+  cnext
+endfunction
+command! -nargs=1 Vim call Vimgrepall(<f-args>)
 
 
 "testing colorscheme
