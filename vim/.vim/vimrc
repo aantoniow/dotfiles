@@ -69,7 +69,7 @@ set wrap! "turn off word wrapping
 "noremap jj <nop>
 "noremap kk <nop>
 "noremap hh <nop>
-noremap l <nop>
+"noremap l <nop>
 
 "godsend mappings :d
 "mappings for selection and then after indent > or <, it keeps selection 
@@ -87,7 +87,7 @@ nnoremap ]Q :clast<cr>
 nnoremap [Q :cfirst<cr>
 
 " rebind H to grep word under cursor useful without LSP
-nnoremap h :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
+nnoremap <C-H> :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
 
 " bind ctrl_l to :noh (refresh)
 nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
@@ -95,7 +95,7 @@ nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 "FZF config------------------------------------------------------------------
 "Map FZF to ctrlp
 nmap <C-P> :FZF<CR>
-nmap l :Buffers<CR>
+nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
 let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'

@@ -9,12 +9,12 @@
         "java.configuration.runtimes": [
             {
                 "name": "java16",
-                "path": "/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"
+                "path": "/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64",
+                "default": true
             },
             {
                 "name": "java15",
-                "path": "/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64",
-                "default":"true"
+                "path": "/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
             },
             {
                 "name": "java11",

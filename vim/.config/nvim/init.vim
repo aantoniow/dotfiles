@@ -6,11 +6,10 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
 endif
 
 call plug#begin()
-    "Plug 'mfussenegger/nvim-jdtls'
+    Plug 'mfussenegger/nvim-jdtls'
     Plug 'neovim/nvim-lspconfig'
     Plug 'kabouzeid/nvim-lspinstall'
-    Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
-
+    Plug 'nvim-treesitter/nvim-treesitter'
     Plug 'junegunn/fzf.vim'
     Plug 'tpope/vim-fugitive'
     Plug 'mhinz/vim-signify'
@@ -29,7 +28,7 @@ set runtimepath+=~/.config/nvim/colors
 set runtimepath+=~/.config/nvim/plugged
 set runtimepath+=~/.config/nvim/lua
 
-lua require('treesitter_config')
+"lua require('treesitter_config')
 
 syntax enable
 set bs=2
@@ -105,11 +104,6 @@ endif
 nnoremap <Space>e :NERDTreeToggle<CR>
 nnoremap <Space>f :NERDTreeFind<CR>
 
-"nvim-jdtls required !!!!!!!!!
-"augroup jdtls_lsp
-"    autocmd!
-"    autocmd FileType java lua require'jdt_my_config'.setup()
-"augroup end
 
 "nvim-cmp
 set completeopt=menu,menuone,noselect

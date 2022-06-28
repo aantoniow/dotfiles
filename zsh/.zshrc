@@ -19,9 +19,10 @@ fi
 #If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
 #  PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
 
-export PATH="$HOME/bin:/usr/local/bin:$PATH:/Users/antek/project/sh_files/" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
+export PATH="$HOME/bin:/opt/homebrew/bin:$PATH:/Users/antek/project/sh_files/" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 export PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:$PATH"
-export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export REQUESTS_CA_BUNDLE="/Users/antek/Documents/wood_thing/authority.pem"
 
 #export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
@@ -33,7 +34,7 @@ export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-mac
 # Path to your oh-my-zsh installation.
 export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
-export PATH="/usr/local/opt/grep/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
 export ECLIPSE_HOME="/Applications/Eclipse.app/Contents/Eclipse"
 #export _JAVA_OPTIONS=-Xmx3072m
 export PGPASSFILE="/Users/antek/.pgpass"
@@ -180,8 +181,8 @@ WRA='/Users/antek/project/woodpecker-rest-api'
 PLM='/Users/antek/project/promo-links-manager'
 DOTFILES='/Users/antek/dotfiles'
 MPM='/Users/antek/project/mail-proxy-manager'
-WWORKER='/Users/antek/project/warm-up/warm-up-worker'
-WCORE='/Users/antek/project/warm-up/warm-up-core'
+WUW='/Users/antek/project/warm-up/warm-up-worker'
+WUC='/Users/antek/project/warm-up/warm-up-core'
 
 alias wood='cd $WOOD'
 alias utils='cd $UTILS'
@@ -199,8 +200,8 @@ alias wra='cd $WRA'
 alias plm='cd $PLM'
 alias dotfil='cd $DOTFILES'
 alias mpm='cd $MPM'
-alias wcore='cd $WCORE'
-alias wworker='cd $WWORKER'
+alias wuc='cd $WUC'
+alias wuw='cd $WUW'
 alias checkCore='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-core) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
 alias checkWorker='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-worker) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
 
@@ -208,7 +209,58 @@ alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
 alias l='ls -lAFGh --color=auto'
 alias ll='ls -gFGh --color=auto'
 alias lg='ls -lAFGh | grep -v $1'
-alias bonerr='bonfire --node prod "Severity:ERROR OR _exists_:StackTrace" -e _id -e name'
+
+# bonfire aliases
+alias bonerr='bonfire --node prod "Severity:(ERROR OR FATAL) OR _exists_:StackTrace" -e _id -e name'
+alias b.ref="bonfire --node ref"
+alias b.prod="bonfire --node prod"
+alias b.test="bonfire --node test"
+
+alias checkErrors='bonfire -e facility -e name -e correlation_id '\''level:1 OR level:2 OR level:3'\'' --node '
+alias checkWarn='bonfire -e facility -e name -e correlation_id  '\''level:1 OR level:2 OR level:3 OR level:4 OR level:5'\'' --node '
+
+
+# bonfire quick checks
+alias b.prod.pds="bonfire --node prod 'facility:pipedrive-data-synchronizer'"
+alias b.prod.iam="bonfire --node prod 'facility:iam'"
+alias b.prod.office="bonfire --node prod 'facility:office'"
+alias b.prod.mpm="bonfire --node prod 'facility:mail-proxy-manager'"
+alias b.prod.sms="bonfire --node prod 'facility:system-mail-sender'"
+alias b.prod.wra="bonfire --node prod 'facility:woodpecker-rest-api'"
+alias b.prod.plm="bonfire --node prod 'facility:promo-links-manager'"
+alias b.prod.fgd="bonfire --node prod 'facility:file-generate-daemon'"
+alias b.prod.bpv="bonfire --node prod 'facility:bouncer-prospect-verifier'"
+alias b.prod.wuc="bonfire --node prod 'facility:warm-up-core'"
+alias b.prod.wuw="bonfire --node prod 'facility:warm-up-worker'"
+alias b.prod.ods="bonfire --node prod 'facility:office-data-synchronizer'"
+
+# bonfire quick checks ref
+alias b.ref.pds="bonfire --node ref 'facility:pipedrive-data-synchronizer'"
+alias b.ref.iam="bonfire --node ref 'facility:iam'"
+alias b.ref.office="bonfire --node ref 'facility:office'"
+alias b.ref.mpm="bonfire --node ref 'facility:mail-proxy-manager'"
+alias b.ref.sms="bonfire --node ref 'facility:system-mail-sender'"
+alias b.ref.wra="bonfire --node ref 'facility:woodpecker-rest-api'"
+alias b.ref.plm="bonfire --node ref 'facility:promo-links-manager'"
+alias b.ref.fgd="bonfire --node ref 'facility:file-generate-daemon'"
+alias b.ref.bpv="bonfire --node ref 'facility:bouncer-prospect-verifier'"
+alias b.ref.wuc="bonfire --node ref 'facility:warm-up-core'"
+alias b.ref.wuw="bonfire --node ref 'facility:warm-up-worker'"
+alias b.ref.ods="bonfire --node ref 'facility:office-data-synchronizer'"
+
+# bonfire quick checks test
+alias b.test.pds="bonfire --node test 'facility:pipedrive-data-synchronizer'"
+alias b.test.iam="bonfire --node test 'facility:iam'"
+alias b.test.office="bonfire --node test 'facility:office'"
+alias b.test.mpm="bonfire --node test 'facility:mail-proxy-manager'"
+alias b.test.sms="bonfire --node test 'facility:system-mail-sender'"
+alias b.test.wra="bonfire --node test 'facility:woodpecker-rest-api'"
+alias b.test.plm="bonfire --node test 'facility:promo-links-manager'"
+alias b.test.fgd="bonfire --node test 'facility:file-generate-daemon'"
+alias b.test.bpv="bonfire --node test 'facility:bouncer-prospect-verifier'"
+alias b.test.wuc="bonfire --node test 'facility:warm-up-core'"
+alias b.test.wuw="bonfire --node test 'facility:warm-up-worker'"
+alias b.test.ods="bonfire --node test 'facility:office-data-synchronizer'"
 
 alias ax='tmuxinator'
 alias fzf='fzf --height=10'
@@ -220,12 +272,16 @@ alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.prof
 alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
 alias dcu1='cd $DOCK && docker-compose up -d && sleep 1 && cd -'
 alias dcu2='cd $DOCK2 && docker-compose up -d && sleep 1 && cd -'
-alias dcs1='cd $DOCK && docker-compose stop && sleep 1 && cd -'
-alias dcs2='cd $DOCK2 && docker-compose stop && sleep 1 && cd -'
-alias vim='/usr/local/bin/vim'
-alias vimdiff='usr/local/bin/vimdiff'
+alias dcuW='cd $WCORE/infrastructure/docker && docker-compose up -d && sleep 1 && cd -'
+alias dcu1s='cd $DOCK && docker-compose stop && sleep 1 && cd -'
+alias dcu2s='cd $DOCK2 && docker-compose stop && sleep 1 && cd -'
+alias dcuWs='cd $WCORE/infrastructure/docker && docker-compose stop && sleep 1 && cd -'
+alias vim='/opt/homebrew/bin/vim'
+alias vimdiff='/opt/homebrew/bin/vimdiff'
 alias copies='cd ~/project/woodpecker_copies/'
+alias line-checker='python3 /Users/antek/project/utilityscripts/line-checker/line-checker.py'
 
+# changin theme in Alacritty
 alias nnight="sed -i .log 's/colors: \*light/colors: \*dark/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias dday="sed -i .log 's/colors: \*dark/colors: \*light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 
@@ -254,6 +310,16 @@ L() {
 #kubectl, k8s, kubernetes completion
 source <(kubectl completion zsh)
 alias k='kubectl'
+alias k.ref='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker'
+alias k.ref2='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker-ref-2'
+alias k.test='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker-test'
+alias k.x='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker'
+alias k.moj='k.x --namespace woodpecker-privileged'
+
+# universal-ctags (which is easier than normal one)
+alias ctags='/opt/homebrew/opt/universal-ctags/bin/ctags'
+
+
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
