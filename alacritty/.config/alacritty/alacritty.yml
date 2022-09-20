@@ -31,7 +31,6 @@ schemes:
       magenta: '0x6c71c4'
       cyan:    '0x93a1a1'
       white:   '0xfdf6e3'
-        #background_opacity: 0.9
 
   Taerminal: &dark
   # Default colors
@@ -72,7 +71,7 @@ colors: *light
 font:
   use_thin_strokes: true
   # The size to use.
-  size: 13
+  size: 14
   # The normal (roman) font face to use.
   normal:
     family: 'SF Mono'
@@ -96,6 +95,7 @@ shell:
   args:
     - --login
 
+window:
   # Window decorations
   #
   # Values for `decorations`:
@@ -105,6 +105,7 @@ shell:
   # Values for `decorations` (macOS only):
   #     - transparent: Title bar, transparent background and title bar buttons
   #     - buttonless: Title bar, transparent background and no title bar buttons
+  #opacity: 0.9
   decorations: none
 
 key_bindings:

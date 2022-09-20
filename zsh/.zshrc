@@ -52,6 +52,9 @@ export TERM=xterm-256color
 #defaults write -g com.apple.mouse.scaling -1
 #change trackpad scaling to have even more sensitivity!
 #defaults write -g com.apple.trackpad.scaling -float 15.0
+#change keyboard repeat rate
+defaults write -g KeyRepeat -int 1 # normal minimum is 2 (30 ms)
+
 
 #set sublimetext as default text editor
 defaults write com.apple.LaunchServices/com.apple.launchservices.secure \
@@ -134,8 +137,10 @@ setopt INC_APPEND_HISTORY
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git
-	docker)
+plugins=(
+    zsh-autosuggestions
+    docker
+)
 
 source $ZSH/oh-my-zsh.sh
 # User configuration
@@ -202,6 +207,7 @@ alias dotfil='cd $DOTFILES'
 alias mpm='cd $MPM'
 alias wuc='cd $WUC'
 alias wuw='cd $WUW'
+alias sqlwarmup='cd ~/project/sh_files/warmup/ && vim warmup_check.sql'
 alias checkCore='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-core) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
 alias checkWorker='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-worker) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
 
@@ -215,10 +221,10 @@ alias bonerr='bonfire --node prod "Severity:(ERROR OR FATAL) OR _exists_:StackTr
 alias b.ref="bonfire --node ref"
 alias b.prod="bonfire --node prod"
 alias b.test="bonfire --node test"
+alias b='bonfire --node '
 
-alias checkErrors='bonfire -e facility -e name -e correlation_id '\''level:1 OR level:2 OR level:3'\'' --node '
-alias checkWarn='bonfire -e facility -e name -e correlation_id  '\''level:1 OR level:2 OR level:3 OR level:4 OR level:5'\'' --node '
-
+alias checkErrors='bonfire -e shard -e facility -e name -e correlation_id '\''level:1 OR level:2 OR level:3'\'' --node '
+alias checkWarn='bonfire -e shard -e facility -e name -e correlation_id  '\''level:1 OR level:2 OR level:3 OR level:4 OR level:5'\'' --node '
 
 # bonfire quick checks
 alias b.prod.pds="bonfire --node prod 'facility:pipedrive-data-synchronizer'"
@@ -226,13 +232,15 @@ alias b.prod.iam="bonfire --node prod 'facility:iam'"
 alias b.prod.office="bonfire --node prod 'facility:office'"
 alias b.prod.mpm="bonfire --node prod 'facility:mail-proxy-manager'"
 alias b.prod.sms="bonfire --node prod 'facility:system-mail-sender'"
-alias b.prod.wra="bonfire --node prod 'facility:woodpecker-rest-api'"
+alias b.prod.wra1="bonfire --node prod 'facility:woodpecker-rest-api AND shard:1'"
+alias b.prod.wra2="bonfire --node prod 'facility:woodpecker-rest-api AND shard:2'"
 alias b.prod.plm="bonfire --node prod 'facility:promo-links-manager'"
 alias b.prod.fgd="bonfire --node prod 'facility:file-generate-daemon'"
 alias b.prod.bpv="bonfire --node prod 'facility:bouncer-prospect-verifier'"
 alias b.prod.wuc="bonfire --node prod 'facility:warm-up-core'"
 alias b.prod.wuw="bonfire --node prod 'facility:warm-up-worker'"
 alias b.prod.ods="bonfire --node prod 'facility:office-data-synchronizer'"
+alias b.prod.gw="bonfire --node prod 'facility:gateway'"
 
 # bonfire quick checks ref
 alias b.ref.pds="bonfire --node ref 'facility:pipedrive-data-synchronizer'"
@@ -240,13 +248,15 @@ alias b.ref.iam="bonfire --node ref 'facility:iam'"
 alias b.ref.office="bonfire --node ref 'facility:office'"
 alias b.ref.mpm="bonfire --node ref 'facility:mail-proxy-manager'"
 alias b.ref.sms="bonfire --node ref 'facility:system-mail-sender'"
-alias b.ref.wra="bonfire --node ref 'facility:woodpecker-rest-api'"
+alias b.ref.wra1="bonfire --node ref 'facility:woodpecker-rest-api AND shard:1'"
+alias b.ref.wra2="bonfire --node ref 'facility:woodpecker-rest-api AND shard:2'"
 alias b.ref.plm="bonfire --node ref 'facility:promo-links-manager'"
 alias b.ref.fgd="bonfire --node ref 'facility:file-generate-daemon'"
 alias b.ref.bpv="bonfire --node ref 'facility:bouncer-prospect-verifier'"
 alias b.ref.wuc="bonfire --node ref 'facility:warm-up-core'"
 alias b.ref.wuw="bonfire --node ref 'facility:warm-up-worker'"
 alias b.ref.ods="bonfire --node ref 'facility:office-data-synchronizer'"
+alias b.ref.gw="bonfire --node ref 'facility:gateway'"
 
 # bonfire quick checks test
 alias b.test.pds="bonfire --node test 'facility:pipedrive-data-synchronizer'"
@@ -254,7 +264,8 @@ alias b.test.iam="bonfire --node test 'facility:iam'"
 alias b.test.office="bonfire --node test 'facility:office'"
 alias b.test.mpm="bonfire --node test 'facility:mail-proxy-manager'"
 alias b.test.sms="bonfire --node test 'facility:system-mail-sender'"
-alias b.test.wra="bonfire --node test 'facility:woodpecker-rest-api'"
+alias b.test.wra1="bonfire --node test 'facility:woodpecker-rest-api AND shard:1'"
+alias b.test.wra2="bonfire --node test 'facility:woodpecker-rest-api AND shard:2'"
 alias b.test.plm="bonfire --node test 'facility:promo-links-manager'"
 alias b.test.fgd="bonfire --node test 'facility:file-generate-daemon'"
 alias b.test.bpv="bonfire --node test 'facility:bouncer-prospect-verifier'"
@@ -270,20 +281,38 @@ alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-j
 alias z16='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"'
 alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
 alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
-alias dcu1='cd $DOCK && docker-compose up -d && sleep 1 && cd -'
-alias dcu2='cd $DOCK2 && docker-compose up -d && sleep 1 && cd -'
-alias dcuW='cd $WCORE/infrastructure/docker && docker-compose up -d && sleep 1 && cd -'
-alias dcu1s='cd $DOCK && docker-compose stop && sleep 1 && cd -'
-alias dcu2s='cd $DOCK2 && docker-compose stop && sleep 1 && cd -'
-alias dcuWs='cd $WCORE/infrastructure/docker && docker-compose stop && sleep 1 && cd -'
+alias dcu1='cd $DOCK && docker compose up -d && sleep 1 && cd -'
+alias dcu2='cd $DOCK2 && docker compose up -d && sleep 1 && cd -'
+alias dcuW='cd $WCORE/infrastructure/docker && docker compose up -d && sleep 1 && cd -'
+alias dcu1s='cd $DOCK && docker compose stop && sleep 1 && cd -'
+alias dcu2s='cd $DOCK2 && docker compose stop && sleep 1 && cd -'
+alias dcuWs='cd $WCORE/infrastructure/docker && docker compose stop && sleep 1 && cd -'
 alias vim='/opt/homebrew/bin/vim'
 alias vimdiff='/opt/homebrew/bin/vimdiff'
 alias copies='cd ~/project/woodpecker_copies/'
-alias line-checker='python3 /Users/antek/project/utilityscripts/line-checker/line-checker.py'
+alias line-checker='python3.9 /Users/antek/project/utilityscripts/line-checker/line-checker.py'
+alias ccd='pwd | pbcopy'
+
+#git aliases
+alias g='git'
+alias gf='git fetch'
+alias gl='git pull'
+alias gp='git push'
+alias gco='git checkout'
+alias gcm='git commit -m'
+alias gd='git diff'
+alias gds='git diff --staged'
+alias glo='git log --oneline --decorate'
+alias gs='git status -s'
+alias gvim='git mergetool --no-prompt --tool=vimdiff'
 
 # changin theme in Alacritty
 alias nnight="sed -i .log 's/colors: \*light/colors: \*dark/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias dday="sed -i .log 's/colors: \*dark/colors: \*light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias opacity="sed -i .log 's/  opacity: 0.9/  #opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias oopacity="sed -i .log 's/  #opacity: 0.9/  opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias ezfont="sed -i .log 's/ size: 14/ size: 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias eezfont="sed -i .log 's/ size: 11/ size: 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
@@ -315,11 +344,17 @@ alias k.ref2='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodp
 alias k.test='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker-test'
 alias k.x='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker'
 alias k.moj='k.x --namespace woodpecker-privileged'
+alias k.lo='kubectl --kubeconfig /Users/antek/.kube/config --namespace default'
 
 # universal-ctags (which is easier than normal one)
 alias ctags='/opt/homebrew/opt/universal-ctags/bin/ctags'
 
+#YouTube download and format
+alias youtube='youtube-dl -F $1'
+# a potem "-f i liczba wyboru z poprzedniej komendy"
 
+#format file to mp3
+alias format='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1  -c:v copy -c:a libmp3lame -q:a 4 $2"'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

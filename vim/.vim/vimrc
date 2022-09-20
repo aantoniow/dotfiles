@@ -47,8 +47,10 @@ set ignorecase
 set updatetime=500
 set hidden
 "colorscheme solarized
-colorscheme solarized
-set bg=light
+colorscheme default
+"set background=dark
+set background=light
+set relativenumber
 
 "testing inverted cursor
 highlight Visual cterm=reverse ctermbg=NONE
@@ -98,7 +100,7 @@ nmap <C-P> :FZF<CR>
 nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
