@@ -8,26 +8,18 @@
     "java": {
         "java.configuration.runtimes": [
             {
-                "name": "java16",
-                "path": "/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64",
+                "name": "java18",
+                "path": "/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64",
                 "default": true
-            },
-            {
-                "name": "java15",
-                "path": "/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
-            },
-            {
-                "name": "java11",
-                "path": "/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"
             }
-
         ]
     },
     "java.format.settings.url": "/Users/antek/.config/coc/extensions/node_modules/coc-java/formatters/eclipse-formatter.xml",
     "java.jdt.ls.vmargs": "-javaagent:/usr/local/share/lombok.jar",
-    "codeLens.enable": true,
+    "codeLens.enable": false,
     "java.referencesCodeLens.enabled": true,
     "coc.preferences.extensionUpdateCheck": "daily",
+    "projectName": "woodpeckers",
     "java.errors.incompleteClasspath.severity": "ignore"
 
 }

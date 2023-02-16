@@ -7,18 +7,14 @@ set rtp+=/usr/local/opt/fzf
 call vundle#begin()
 
 Plugin 'VundleVim/Vundle.vim'
-Plugin 'tpope/vim-vinegar'
 Plugin 'uiiaoo/java-syntax.vim'
 Plugin 'junegunn/fzf.vim'
 Plugin 'tpope/vim-fugitive'
-Plugin 'mhinz/vim-signify'
 Plugin 'tpope/vim-surround'
 Plugin 'puremourning/vimspector'
 Plugin 'liuchengxu/vim-which-key'
 Plugin 'neoclide/coc.nvim'
 Plugin 'antoinemadec/coc-fzf'
-Plugin 'justinmk/vim-sneak'
-Plugin 'tpope/vim-dispatch'
 Plugin 'SirVer/ultisnips'
 call vundle#end()            " required
 
@@ -47,9 +43,10 @@ set ignorecase
 set updatetime=500
 set hidden
 "colorscheme solarized
-colorscheme default
-"set background=dark
-set background=light
+"colorscheme default
+colorscheme hybrid
+set background=dark
+"set background=light
 set relativenumber
 
 "testing inverted cursor

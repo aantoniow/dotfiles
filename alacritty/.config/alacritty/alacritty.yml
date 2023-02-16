@@ -65,13 +65,13 @@ schemes:
       cyan:    '0x54ced6'
       white:   '0x282a2e'
 
-colors: *light
+colors: *dark
 
 # Font configuration (changes require restart)
 font:
   use_thin_strokes: true
   # The size to use.
-  size: 14
+  size: 16
   # The normal (roman) font face to use.
   normal:
     family: 'SF Mono'
