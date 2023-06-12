@@ -42,11 +42,10 @@ set autoindent
 set ignorecase
 set updatetime=500
 set hidden
-"colorscheme solarized
-"colorscheme default
-colorscheme hybrid
-set background=dark
-"set background=light
+colorscheme solarized
+"colorscheme desert
+"set background=dark
+set background=light
 set relativenumber
 
 "testing inverted cursor
@@ -90,6 +89,12 @@ nnoremap <C-H> :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
 
 " bind ctrl_l to :noh (refresh)
 nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
+" bind ctrl_k to :Lines (search through buffers)
+nnoremap <silent> <C-K> :Lines<CR><C-K>
+" bind ctrl_j to :BLines (search through current buffer)
+nnoremap <silent> <C-J> :BLines<CR><C-J>
+" bind ctrl_j to :GFiles? (search through files git-status)
+nnoremap <silent> <C-G> :GFiles?<CR><C-G>
 
 "FZF config------------------------------------------------------------------
 "Map FZF to ctrlp
@@ -97,7 +102,7 @@ nmap <C-P> :FZF<CR>
 nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -ug "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
@@ -151,6 +156,8 @@ nmap <silent> gi <Plug>(coc-implementation)
 nmap <silent> gr <Plug>(coc-references)
 nmap <silent> <C-F> :Format<CR>
 nmap <silent> <C-B> :OR<CR>
+
+set nofixendofline
 
 "" Use K to show documentation in preview window.
 nnoremap <silent> K :call <SID>show_documentation()<CR>
@@ -224,3 +231,28 @@ set t_Co=256
 
 "testing omnicomplete
 set omnifunc=syntaxcomplete#Complete
+
+"tab is completion :d
+function! Smart_TabComplete()
+  let line = getline('.')                         " current line
+
+  let substr = strpart(line, -1, col('.')+1)      " from the start of the current
+                                                  " line to one character right
+                                                  " of the cursor
+  let substr = matchstr(substr, "[^ \t]*$")       " word till cursor
+  if (strlen(substr)==0)                          " nothing to match on empty string
+    return "\<tab>"
+  endif
+  let has_period = match(substr, '\.') != -1      " position of period, if any
+  let has_slash = match(substr, '\/') != -1       " position of slash, if any
+  if (!has_period && !has_slash)
+    return "\<C-X>\<C-P>"                         " existing text matching
+  elseif ( has_slash )
+    return "\<C-X>\<C-F>"                         " file matching
+  else
+    return "\<C-X>\<C-O>"                         " plugin matching
+  endif
+endfunction
+
+"using completion
+inoremap <tab> <c-r>=Smart_TabComplete()<CR>

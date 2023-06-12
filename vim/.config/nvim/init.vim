@@ -8,27 +8,31 @@ endif
 call plug#begin()
     Plug 'mfussenegger/nvim-jdtls'
     Plug 'neovim/nvim-lspconfig'
-    Plug 'kabouzeid/nvim-lspinstall'
-    Plug 'nvim-treesitter/nvim-treesitter'
+    "Plug 'kabouzeid/nvim-lspinstall'
+    Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate all'}
     Plug 'junegunn/fzf.vim'
     Plug 'tpope/vim-fugitive'
     Plug 'mhinz/vim-signify'
     Plug 'tpope/vim-surround'
     Plug 'preservim/nerdtree'
+    "Plug 'justinmk/vim-sneak'
+    Plug 'easymotion/vim-easymotion'
 call plug#end()
 
 " Add FZF to vim &runpath
 set rtp+=/usr/local/opt/fzf
 
-set packpath+=~/.config/nvim
-set packpath+=~/.config/nvim/plugged
-set packpath+=~/.config/nvim/lua
-set runtimepath+=~/.config/nvim
-set runtimepath+=~/.config/nvim/colors
-set runtimepath+=~/.config/nvim/plugged
-set runtimepath+=~/.config/nvim/lua
+set packpath+=/Users/antek/.config/nvim
+set packpath+=/Users/antek/.config/nvim/plugged
+set packpath+=/Users/antek/.config/nvim/lua
+set runtimepath+=/Users/antek/.config/nvim
+set runtimepath+=/Users/antek/.config/nvim/colors
+set runtimepath+=/Users/antek/.config/nvim/plugged
+set runtimepath+=/Users/antek/.config/nvim/lua
+set runtimepath+=/Users/antek/.config/nvim/lua/keymaps.lua
+set runtimepath+=/Users/antek/.config/nvim/lua
 
-"lua require('treesitter_config')
+lua require('treesitter_config')
 
 syntax enable
 set bs=2
@@ -44,7 +48,6 @@ filetype plugin indent on
 let g:netrw_banner = 0
 let g:netrw_liststyle = 3
 let g:netrw_browse_split = 2
-set bg=light "Dark background
 set path=.,**
 set number
 set hlsearch
@@ -53,17 +56,17 @@ set ignorecase
 set updatetime=200
 set hidden
 "autocmd VimEnter * colorscheme solarized
+"theme solarized/desert
 colorscheme solarized
+set bg=light
 set scrolloff=5 "offset after jump (high=middle screen)
+
+set nofixendofline
 
 "experiment with possibly better performance
 set lazyredraw
-set wrap! "turn off word wrapping
+set nowrap "turn off word wrapping
 "set noincsearch "turn off moving while typing in search
-
-" bind ctrl_l to :noh (refresh)
-noremap l <nop>
-nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 
 "godsend mappings :d
 "mappings for selection and then after indent > or <, it keeps selection 
@@ -79,119 +82,51 @@ nnoremap ]q :cnext<cr>
 nnoremap [q :cprev<cr>
 nnoremap ]Q :clast<cr>
 nnoremap [Q :cfirst<cr>
+
 " rebind H to grep word under cursor useful without LSP
-nnoremap h :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
+nnoremap <C-H> :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
 
-"testing colorscheme
-set t_Co=256
-
+" bind ctrl_l to :noh (refresh)
+nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
+" bind ctrl_k to :Lines (search through buffers)
+nnoremap <silent> <C-K> :Lines<CR><C-K>
+" bind ctrl_j to :BLines (search through current buffer)
+nnoremap <silent> <C-J> :BLines<CR><C-J>
+" bind ctrl_j to :GFiles? (search through files git-status)
+nnoremap <silent> <C-G> :GFiles?<CR><C-G>
 
 "FZF config------------------------------------------------------------------
 "Map FZF to ctrlp
 nmap <C-P> :FZF<CR>
-nmap l :Buffers<CR>
+nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag -g "\.yml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
   " Use ag over grep
-  set grepprg=ag\ --java\ --ruby\ --python\ --nogroup\ --nocolor
+  set grepprg=ag\ --vimgrep\ $*
+  set grepformat=%f:%l:%c:%m
 endif
 
-"NERDTree config ------------------------------------------------------------
+"map <Leader> <Plug>(easymotion-prefix)NERDTree config ------------------------------------------------------------
 nnoremap <Space>e :NERDTreeToggle<CR>
 nnoremap <Space>f :NERDTreeFind<CR>
 
+"easymotion test configuration
+map s <Leader>
+" <Leader>f{char} to move to {char}
+map  <Leader>f <Plug>(easymotion-bd-f)
+nmap <Leader>f <Plug>(easymotion-overwin-f)
 
-"nvim-cmp
-set completeopt=menu,menuone,noselect
+" s{char}{char} to move to {char}{char}
+nmap <Leader>s <Plug>(easymotion-overwin-f2)
 
-
-"working java lsp :D
-lua << EOF
--- keymaps
-local on_attach = function(client, bufnr)
-  local function buf_set_keymap(...) vim.api.nvim_buf_set_keymap(bufnr, ...) end
-  local function buf_set_option(...) vim.api.nvim_buf_set_option(bufnr, ...) end
-
-  buf_set_option('omnifunc', 'v:lua.vim.lsp.omnifunc')
-
-  -- Mappings.
-  local opts = { noremap=true, silent=true }
-  buf_set_keymap('n', 'gD', '<Cmd>lua vim.lsp.buf.declaration()<CR>', opts)
-  buf_set_keymap('n', 'gd', '<Cmd>lua vim.lsp.buf.definition()<CR>', opts)
-  buf_set_keymap('n', 'K', '<Cmd>lua vim.lsp.buf.hover()<CR>', opts)
-  buf_set_keymap('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<CR>', opts)
-  buf_set_keymap('n', '<C-k>', '<cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
-  buf_set_keymap('n', '<space>wa', '<cmd>lua vim.lsp.buf.add_workspace_folder()<CR>', opts)
-  buf_set_keymap('n', '<space>wr', '<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>', opts)
-  buf_set_keymap('n', '<space>wl', '<cmd>lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))<CR>', opts)
-  buf_set_keymap('n', '<space>D', '<cmd>lua vim.lsp.buf.type_definition()<CR>', opts)
-  buf_set_keymap('n', '<space>r', '<cmd>lua vim.lsp.buf.rename()<CR>', opts)
-  buf_set_keymap('n', 'gr', '<cmd>lua vim.lsp.buf.references()<CR>', opts)
-  buf_set_keymap('n', '<space>d', '<cmd>lua vim.lsp.diagnostic.show_line_diagnostics()<CR>', opts)
-  buf_set_keymap('n', '[g', '<cmd>lua vim.lsp.diagnostic.goto_prev()<CR>', opts)
-  buf_set_keymap('n', ']g', '<cmd>lua vim.lsp.diagnostic.goto_next()<CR>', opts)
-  buf_set_keymap('n', '<space>ld', '<cmd>lua vim.lsp.diagnostic.set_loclist()<CR>', opts)
-  buf_set_keymap('n', '<space>a', '<cmd>lua vim.lsp.buf.code_action()<CR>', opts)
+" Move to line
+map <Leader>l <Plug>(easymotion-bd-jk)
+nmap <Leader>l <Plug>(easymotion-overwin-line)
 
 
-  -- Set some keybinds conditional on server capabilities
-  if client.resolved_capabilities.document_formatting then
-    buf_set_keymap("n", "C-f", "<cmd>lua vim.lsp.buf.formatting()<CR>", opts)
-  elseif client.resolved_capabilities.document_range_formatting then
-    buf_set_keymap("n", "C-f", "<cmd>lua vim.lsp.buf.range_formatting()<CR>", opts)
-  end
-
-  -- Set autocommands conditional on server_capabilities
-  if client.resolved_capabilities.document_highlight then
-    vim.api.nvim_exec([[
-    augroup lsp_document_highlight
-    autocmd! * <buffer>
-    autocmd CursorHold <buffer> lua vim.lsp.buf.document_highlight()
-    autocmd CursorMoved <buffer> lua vim.lsp.buf.clear_references()
-    augroup END
-    ]], false)
-  end
-end
-
--- config that activates keymaps and enables snippet support
-local function make_config()
-  local capabilities = vim.lsp.protocol.make_client_capabilities()
-  capabilities.textDocument.completion.completionItem.snippetSupport = true
-  return {
-    -- enable snippet support
-    capabilities = capabilities,
-    -- map buffer local keybindings when the language server attaches
-    on_attach = on_attach,
-  }
-end
-
--- lsp-install
-local function setup_servers()
-  require'lspinstall'.setup()
-
-  -- get all installed servers
-  local servers = require'lspinstall'.installed_servers()
-  -- ... and add manually installed servers
-
-  for _, server in pairs(servers) do
-    local config = make_config()
-
-    require'lspconfig'[server].setup(config)
-  end
-end
-
-setup_servers()
-
--- Automatically reload after `:LspInstall <server>` so we don't have to restart neovim
-require'lspinstall'.post_install_hook = function ()
-  setup_servers() -- reload installed servers
-  vim.cmd("bufdo e") -- this triggers the FileType autocmd that starts the server
-end
-
-
-
-EOF
+"debugging lsp
+lua vim.lsp.set_log_level("debug")

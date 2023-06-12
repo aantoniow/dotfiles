@@ -32,7 +32,7 @@ schemes:
       cyan:    '0x93a1a1'
       white:   '0xfdf6e3'
 
-  Taerminal: &dark
+  Taerminal: &nono
   # Default colors
     primary:
       background: '0x1d1f21'
@@ -65,18 +65,62 @@ schemes:
       cyan:    '0x54ced6'
       white:   '0x282a2e'
 
-colors: *dark
+  Terminal.app: &dark
+    # Default colors
+    primary:
+      background: '0x232627'
+      foreground: '0xfcfcfc'
+
+      dim_foreground: '0xeff0f1'
+      bright_foreground: '0xffffff'
+      dim_background: '0x31363b'
+      bright_background: '0x000000'
+
+      # Normal colors
+    normal:
+      black: '0x232627'
+      red: '0xed1515'
+      green: '0x11d116'
+      yellow: '0xf67400'
+      blue: '0x1d99f3'
+      magenta: '0x9b59b6'
+      cyan: '0x1abc9c'
+      white: '0xfcfcfc'
+
+      # Bright colors
+    bright:
+      black: '0x7f8c8d'
+      red: '0xc0392b'
+      green: '0x1cdc9a'
+      yellow: '0xfdbc4b'
+      blue: '0x3daee9'
+      magenta: '0x8e44ad'
+      cyan: '0x16a085'
+      white: '0xffffff'
+
+      # Dim colors
+    dim:
+      black: '0x31363b'
+      red: '0x783228'
+      green: '0x17a262'
+      yellow: '0xb65619'
+      blue: '0x1b668f'
+      magenta: '0x614a73'
+      cyan: '0x186c60'
+      white: '0x63686d'
+
+colors: *light
 
 # Font configuration (changes require restart)
 font:
-  use_thin_strokes: true
+  AppleFontSmoothing: true
   # The size to use.
-  size: 16
+  size: 12
   # The normal (roman) font face to use.
   normal:
     family: 'SF Mono'
     # Style can be specified to pick a specific face. Light, Regular, Medium, Bold, SemiBold
-    style: Light
+    style: Medium
 
   # The bold font face
   bold:
@@ -89,6 +133,25 @@ font:
     family: 'SF Mono'
     # Style can be specified to pick a specific face.
     style: Italic
+
+  # Offset is the extra space around each character. `offset.y` can be thought
+  # of as modifying the line spacing, and `offset.x` as modifying the letter
+  # spacing.
+  offset:
+    x: 2
+    y: 0
+
+  # Glyph offset determines the locations of the glyphs within their cells with
+  # the default being at the bottom. Increasing `x` moves the glyph to the
+  # right, increasing `y` moves the glyph upward.
+  #glyph_offset:
+
+  # Use built-in font for box drawing characters.
+  #
+  # If `true`, Alacritty will use a custom built-in font for box drawing
+  # characters (Unicode points 2500 - 259f).
+  #
+  #builtin_box_drawing: true
 
 shell:
   program: /bin/zsh
@@ -106,7 +169,7 @@ window:
   #     - transparent: Title bar, transparent background and title bar buttons
   #     - buttonless: Title bar, transparent background and no title bar buttons
   #opacity: 0.9
-  decorations: none
+  decorations: full
 
 key_bindings:
   - { key: Return,          mods: Command,                    action: ToggleSimpleFullscreen }

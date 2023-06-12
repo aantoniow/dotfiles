@@ -8,14 +8,33 @@
     "java": {
         "java.configuration.runtimes": [
             {
-                "name": "java18",
-                "path": "/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64",
+                "name": "java17",
+                "path": "/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64",
                 "default": true
+            },
+            {
+                "name": "java18",
+                "path": "/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"
+            },
+            {
+                "name": "java15",
+                "path": "/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"
+            },
+            {
+                "name": "java16",
+                "path": "/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"
+           
+            },
+            {
+                "name": "java11",
+                "path": "/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"
+           
             }
         ]
     },
     "java.format.settings.url": "/Users/antek/.config/coc/extensions/node_modules/coc-java/formatters/eclipse-formatter.xml",
-    "java.jdt.ls.vmargs": "-javaagent:/usr/local/share/lombok.jar",
+    "java.jdt.ls.lombokSupport.enabled": false,
+    "java.jdt.ls.vmargs": "-javaagent:/usr/local/share/lombok.jar -XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx1G -Xms100m -Xlog:disable",
     "codeLens.enable": false,
     "java.referencesCodeLens.enabled": true,
     "coc.preferences.extensionUpdateCheck": "daily",

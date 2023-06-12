@@ -25,10 +25,11 @@ export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PA
 export PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:$PATH"
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="/Users/antek/go/bin:$PATH"
 export REQUESTS_CA_BUNDLE="/Users/antek/Documents/wood_thing/authority.pem"
 
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu17.36.17-ca-jdk17.0.4.1-macosx_aarch64"
-export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.36.17-ca-jdk17.0.4.1-macosx_aarch64"
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"
+export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"
 export PATH=$JAVA_HOME/bin:$PATH
 
 # Path to your oh-my-zsh installation.
@@ -38,7 +39,7 @@ export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
 export ECLIPSE_HOME="/Applications/Eclipse.app/Contents/Eclipse"
 #export _JAVA_OPTIONS=-Xmx3072m
 export PGPASSFILE="/Users/antek/.pgpass"
-export EDITOR='vim'
+export EDITOR='nvim'
 #export PAGER="vim -R -u ~/.vimrc_psql -"
 
 # Should set proper colors while in tmux and while not
@@ -189,6 +190,7 @@ MPM='/Users/antek/project/mail-proxy-manager'
 WUW='/Users/antek/project/warm-up/warm-up-worker'
 WUC='/Users/antek/project/warm-up/warm-up-core'
 WFS='/users/antek/project/woodpeckerforsales'
+SCM='/Users/antek/project/system-config-manager'
 
 alias wood='cd $WOOD'
 alias utils='cd $UTILS'
@@ -198,6 +200,7 @@ alias omni='cd $OMNI'
 alias dock2='cd $DOCK2'
 alias office='cd $OFFICE'
 alias iam='cd $IAM'
+alias scm='cd $SCM'
 alias ods='cd $ODS'
 alias sms='cd $SMS'
 alias pds='cd $PDS'
@@ -282,26 +285,32 @@ alias ax='tmuxinator'
 alias fzf='fzf --height=10'
 alias z8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu8.56.0.23-ca-jdk8.0.302-macosx_aarch64"'
 alias j8='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu8.56.0.23-ca-jdk8.0.302-macosx_aarch64"'
-alias z11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"'
-alias j11='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu11.50.19-ca-jdk11.0.12-macosx_aarch64"'
+alias z11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu11.62.17-ca-jdk11.0.18-macosx_aarch64"'
+alias j11='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu11.62.17-ca-jdk11.0.18-macosx_aarch64"'
 alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"'
 alias j15='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"'
 alias z16='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"'
 alias j16='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"'
-alias z17='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu17.36.17-ca-jdk17.0.4.1-macosx_aarch64"'
-alias j17='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.36.17-ca-jdk17.0.4.1-macosx_aarch64"'
+alias z17='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"'
+alias j17='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"'
 alias z18='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
 alias j18='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
 alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
 alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
+alias wpmvn='mvn clean install -DskipTests'
 alias dcu1='cd $DOCK && docker compose up -d && sleep 1 && cd -'
 alias dcu2='cd $DOCK2 && docker compose up -d && sleep 1 && cd -'
+alias dcu3='cd $OMNI && docker compose up  sso-login nginx-signup signup -d  && sleep 1 && cd -'
 alias dcuW='cd $WCORE/infrastructure/docker && docker compose up -d && sleep 1 && cd -'
 alias dcu1s='cd $DOCK && docker compose stop && sleep 1 && cd -'
 alias dcu2s='cd $DOCK2 && docker compose stop && sleep 1 && cd -'
+alias dcu3s='cd $OMNI && docker compose stop && sleep 1 && cd -'
 alias dcuWs='cd $WCORE/infrastructure/docker && docker compose stop && sleep 1 && cd -'
 alias vim='/opt/homebrew/bin/vim'
-alias vimdiff='/opt/homebrew/bin/vimdiff'
+#alias vimdiff='/opt/homebrew/bin/vimdiff'
+alias vimdiff='nvim -d'
+alias n='nvim'
+alias v='vim'
 alias copies='cd ~/project/woodpecker_copies/'
 alias line-checker='python3.9 /Users/antek/project/utilityscripts/line-checker/line-checker.py'
 alias ccd='pwd | pbcopy'
@@ -313,20 +322,27 @@ alias gl='git pull'
 alias gp='git push'
 alias gco='git checkout'
 alias gcm='git commit -m'
-alias gd='git diff'
-alias gds='git diff --staged'
+alias gd='git difftool'
+alias gds='git difftool --staged'
+alias gdl='git difftool --name-only'
 alias glo='git log --oneline --decorate'
-alias gs='git status -s'
+alias gs='git status'
+alias gss='git status -s'
 alias gvim='git mergetool --no-prompt --tool=vimdiff'
+alias grc='git rebase --continue'
+alias gr='git rebase master'
+alias gra='git rebase --abort'
 alias watch='watch '
 
 # changin theme in Alacritty
 alias nnight="sed -i .log 's/colors: \*light/colors: \*dark/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias dday="sed -i .log 's/colors: \*dark/colors: \*light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias opacity="sed -i .log 's/  opacity: 0.9/  #opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias oopacity="sed -i .log 's/  #opacity: 0.9/  opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias ezfont="sed -i .log 's/ size: 14/ size: 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias eezfont="sed -i .log 's/ size: 11/ size: 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias transs="sed -i .log 's/  opacity: 0.9/  #opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias trans="sed -i .log 's/  #opacity: 0.9/  opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias ezfont="sed -i .log 's/ size: 17/ size: 12/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 0/x: 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias eezfont="sed -i .log 's/ size: 12/ size: 17/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 2/x: 0/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias solar="sed -i .log 's/colorscheme desert/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias unsolar="sed -i .log 's/colorscheme solarized/colorscheme desert/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
