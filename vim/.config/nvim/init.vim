@@ -55,10 +55,13 @@ set autoindent
 set ignorecase
 set updatetime=200
 set hidden
-"autocmd VimEnter * colorscheme solarized
-"theme solarized/desert
-colorscheme solarized
-set bg=light
+set t_Co=256
+let g:solarized_termcolors=256
+"autocmd VimEnter * colorscheme desert
+"theme solarized/desert -- george
+"colorscheme desert
+colorscheme monokai
+set bg=dark
 set scrolloff=5 "offset after jump (high=middle screen)
 
 set nofixendofline
@@ -111,21 +114,23 @@ if executable('ag')
 endif
 
 "map <Leader> <Plug>(easymotion-prefix)NERDTree config ------------------------------------------------------------
-nnoremap <Space>e :NERDTreeToggle<CR>
-nnoremap <Space>f :NERDTreeFind<CR>
+let  mapleader=' '
+nnoremap <Leader>e :NERDTreeToggle<CR>
+nnoremap <Leader>f :NERDTreeFind<CR>
 
 "easymotion test configuration
-map s <Leader>
 " <Leader>f{char} to move to {char}
-map  <Leader>f <Plug>(easymotion-bd-f)
-nmap <Leader>f <Plug>(easymotion-overwin-f)
+map  <Leader><Leader>f <Plug>(easymotion-bd-f)
+nmap <Leader><Leader>f <Plug>(easymotion-overwin-f)
 
 " s{char}{char} to move to {char}{char}
-nmap <Leader>s <Plug>(easymotion-overwin-f2)
+nmap <Leader><Leader>s <Plug>(easymotion-overwin-f2)
 
 " Move to line
-map <Leader>l <Plug>(easymotion-bd-jk)
-nmap <Leader>l <Plug>(easymotion-overwin-line)
+map <Leader><Leader>l <Plug>(easymotion-bd-jk)
+nmap <Leader><Leader>l <Plug>(easymotion-overwin-line)
+
+
 
 
 "debugging lsp

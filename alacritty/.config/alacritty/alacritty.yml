@@ -109,7 +109,7 @@ schemes:
       cyan: '0x186c60'
       white: '0x63686d'
 
-colors: *light
+colors: *dark
 
 # Font configuration (changes require restart)
 font:

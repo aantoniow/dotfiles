@@ -228,6 +228,7 @@ command! -nargs=1 Vim call Vimgrepall(<f-args>)
 
 "testing colorscheme
 set t_Co=256
+let g:solarized_termcolors=256
 
 "testing omnicomplete
 set omnifunc=syntaxcomplete#Complete
