@@ -168,7 +168,7 @@ window:
   # Values for `decorations` (macOS only):
   #     - transparent: Title bar, transparent background and title bar buttons
   #     - buttonless: Title bar, transparent background and no title bar buttons
-  #opacity: 0.9
+  opacity: 0.9
   decorations: full
 
 key_bindings:

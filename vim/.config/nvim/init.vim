@@ -17,7 +17,16 @@ call plug#begin()
     Plug 'preservim/nerdtree'
     "Plug 'justinmk/vim-sneak'
     Plug 'easymotion/vim-easymotion'
+    Plug 'hrsh7th/cmp-nvim-lsp'
+    Plug 'hrsh7th/cmp-buffer'
+    Plug 'hrsh7th/cmp-path'
+    Plug 'hrsh7th/cmp-cmdline'
+    Plug 'hrsh7th/nvim-cmp'
+    Plug 'SirVer/ultisnips'
+
 call plug#end()
+
+source $HOME/.config/nvim/plug-config/auto-cmp.lua
 
 " Add FZF to vim &runpath
 set rtp+=/usr/local/opt/fzf
