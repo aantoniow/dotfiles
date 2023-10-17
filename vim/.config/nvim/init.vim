@@ -23,6 +23,7 @@ call plug#begin()
     Plug 'hrsh7th/cmp-cmdline'
     Plug 'hrsh7th/nvim-cmp'
     Plug 'SirVer/ultisnips'
+    Plug 'puremourning/vimspector'
 
 call plug#end()
 
@@ -69,8 +70,8 @@ let g:solarized_termcolors=256
 "autocmd VimEnter * colorscheme desert
 "theme solarized/desert -- george
 "colorscheme desert
-colorscheme monokai
-set bg=dark
+colorscheme solarized
+set bg=light
 set scrolloff=5 "offset after jump (high=middle screen)
 
 set nofixendofline
@@ -113,7 +114,7 @@ nmap <C-P> :FZF<CR>
 nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag --ignore-dir={target,} -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore target --ignore \*.class -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
@@ -139,8 +140,11 @@ nmap <Leader><Leader>s <Plug>(easymotion-overwin-f2)
 map <Leader><Leader>l <Plug>(easymotion-bd-jk)
 nmap <Leader><Leader>l <Plug>(easymotion-overwin-line)
 
+" Vimspector Java debugger config
+nmap <F1> :CocCommand java.debug.vimspector.start<CR>
 
-
+"set shell aliases to work within cmp prompt
+set shellcmdflag=-ic
 
 "debugging lsp
 lua vim.lsp.set_log_level("debug")

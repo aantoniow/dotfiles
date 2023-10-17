@@ -14,12 +14,13 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+GITSTATUS_LOG_LEVEL=DEBUG
 
 #Commands also provided by macOS and the commands dir, dircolors, vdir have been installed with the prefix "g".
 #If you need to use these commands with their normal names, you can add a "gnubin" directory to your PATH with:
 #  PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
 
-export PATH="$HOME/bin:/opt/homebrew/bin:$PATH:/Users/antek/project/sh_files/" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
+export PATH="$HOME/bin:/opt/homebrew/bin:$PATH:/Users/antek/project/sh_files" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 # Add Visual Studio Code (code)
 export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
 export PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:$PATH"
@@ -243,12 +244,14 @@ alias b.prod.wra1="bonfire --node prod 'facility:woodpecker-rest-api AND shard:1
 alias b.prod.wra2="bonfire --node prod 'facility:woodpecker-rest-api AND shard:2'"
 alias b.prod.plm="bonfire --node prod 'facility:promo-links-manager'"
 alias b.prod.fgd="bonfire --node prod 'facility:file-generate-daemon'"
-alias b.prod.bpv="bonfire --node prod 'facility:bouncer-prospect-verifier'"
+alias b.prod.bpv1="bonfire --node prod 'facility:bouncer-prospect-verifier AND shard:1'"
+alias b.prod.bpv2="bonfire --node prod 'facility:bouncer-prospect-verifier AND shard:2'"
 alias b.prod.wuc="bonfire --node prod 'facility:warm-up-core'"
 alias b.prod.wuw="bonfire --node prod 'facility:warm-up-worker'"
 alias b.prod.ods="bonfire --node prod 'facility:office-data-synchronizer'"
 alias b.prod.gw="bonfire --node prod 'facility:gateway'"
 alias b.prod.gcm="bonfire --node prod 'facility:gateway-cache-manager'"
+alias b.prod.scm="bonfire --node prod 'facility:system-config-manager'"
 
 # bonfire quick checks ref
 alias b.ref.pds="bonfire --node ref 'facility:pipedrive-data-synchronizer'"
@@ -260,12 +263,15 @@ alias b.ref.wra1="bonfire --node ref 'facility:woodpecker-rest-api AND shard:1'"
 alias b.ref.wra2="bonfire --node ref 'facility:woodpecker-rest-api AND shard:2'"
 alias b.ref.plm="bonfire --node ref 'facility:promo-links-manager'"
 alias b.ref.fgd="bonfire --node ref 'facility:file-generate-daemon'"
-alias b.ref.bpv="bonfire --node ref 'facility:bouncer-prospect-verifier'"
+alias b.ref.bpv1="bonfire --node ref 'facility:bouncer-prospect-verifier AND shard:1'"
+alias b.ref.bpv2="bonfire --node ref 'facility:bouncer-prospect-verifier AND shard:2'"
 alias b.ref.wuc="bonfire --node ref 'facility:warm-up-core'"
 alias b.ref.wuw="bonfire --node ref 'facility:warm-up-worker'"
 alias b.ref.ods="bonfire --node ref 'facility:office-data-synchronizer'"
 alias b.ref.gw="bonfire --node ref 'facility:gateway'"
 alias b.ref.gcm="bonfire --node ref 'facility:gateway-cache-manager'"
+alias b.ref.scm="bonfire --node ref 'facility:system-config-manager'"
+alias b.ref.ucm="bonfire --node ref 'facility:user-config-manager'"
 
 # bonfire quick checks test
 alias b.test.pds="bonfire --node test 'facility:pipedrive-data-synchronizer'"
@@ -277,11 +283,15 @@ alias b.test.wra1="bonfire --node test 'facility:woodpecker-rest-api AND shard:1
 alias b.test.wra2="bonfire --node test 'facility:woodpecker-rest-api AND shard:2'"
 alias b.test.plm="bonfire --node test 'facility:promo-links-manager'"
 alias b.test.fgd="bonfire --node test 'facility:file-generate-daemon'"
-alias b.test.bpv="bonfire --node test 'facility:bouncer-prospect-verifier'"
+alias b.test.bpv1="bonfire --node test 'facility:bouncer-prospect-verifier AND shard:1'"
+alias b.test.bpv2="bonfire --node test 'facility:bouncer-prospect-verifier AND shard:2'"
 alias b.test.wuc="bonfire --node test 'facility:warm-up-core'"
 alias b.test.wuw="bonfire --node test 'facility:warm-up-worker'"
 alias b.test.ods="bonfire --node test 'facility:office-data-synchronizer'"
+alias b.test.gw="bonfire --node ref 'facility:gateway'"
 alias b.test.gcm="bonfire --node test 'facility:gateway-cache-manager'"
+alias b.test.scm="bonfire --node test 'facility:system-config-manager'"
+alias b.test.ucm="bonfire --node ref 'facility:user-config-manager'"
 
 alias ax='tmuxinator'
 alias fzf='fzf --height=10'
@@ -300,14 +310,19 @@ alias j18='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jd
 alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
 alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
 alias wpmvn='mvn clean install -DskipTests'
+alias woodpecker_build='cd /Users/antek/project/woodpecker/woodpecker/woodpecker-shared && mvn clean install -DskipTests && cd - && cd /Users/antek/project/woodpecker/woodpecker/woodpecker-server && mvn clean install -DskipTests && cd -'
+#alias mt='mvn test -Dtest=$1'
+#alias mti='mvn verify -Dit.test=$1'
 alias dcu1='docker compose --file $DOCK/docker-compose.yml up -d'
 alias dcu2='docker compose --file $DOCK2/docker-compose.yml up -d'
 alias dcu3='docker compose --file $OMNI/docker-compose.yml up sso-login nginx-signup signup -d'
+alias dcuM1='docker compose --file $OMNI/docker-compose.yml up -d'
 alias dcuW='cd $WCORE/infrastructure/docker && docker compose up -d && sleep 1 && cd -'
 alias dcu1s='docker compose --file $DOCK/docker-compose.yml stop '
 alias dcu2s='docker compose --file $DOCK2/docker-compose.yml stop'
 alias dcu3s='docker compose --file $OMNI/docker-compose.yml stop sso-login nginx-signup signup'
 alias dcuWs='cd $WCORE/infrastructure/docker && docker compose stop && sleep 1 && cd -'
+alias dcuM1s='docker compose --file $OMNI/docker-compose.yml stop'
 alias vim='/opt/homebrew/bin/vim'
 #alias vimdiff='/opt/homebrew/bin/vimdiff'
 alias vimdiff='nvim -d'
@@ -344,8 +359,8 @@ alias nnight="sed -i .log 's/colors: \*light/colors: \*dark/' $HOME/dotfiles/ala
 alias dday="sed -i .log 's/colors: \*dark/colors: \*light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias transs="sed -i .log 's/  opacity: 0.9/  #opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias trans="sed -i .log 's/  #opacity: 0.9/  opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias smallfont="sed -i .log 's/ size: 17/ size: 12/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 0/x: 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Light/style: Medium/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias bigfont="sed -i .log 's/ size: 12/ size: 17/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 2/x: 0/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Medium/style: Light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias smallfont="sed -i .log 's/ size: 16/ size: 12/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 1/x: 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Light/style: Medium/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias bigfont="sed -i .log 's/ size: 12/ size: 16/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 2/x: 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Medium/style: Light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias solar="sed -i .log 's/colorscheme monokai/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 alias unsolar="sed -i .log 's/colorscheme solarized/colorscheme monokai/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 
@@ -386,7 +401,8 @@ alias k.emt1='kubectl --kubeconfig /Users/antek/.kube/config.emt1'
 alias ctags='/opt/homebrew/opt/universal-ctags/bin/ctags'
 
 #YouTube download and format
-alias youtube='youtube-dl -F $1'
+alias youtube-dl='python3 /usr/local/bin/youtube-dl'
+alias youtube_download_with_format='python3 /usr/local/bin/youtube-dl -F $1'
 # a potem "-f i liczba wyboru z poprzedniej komendy"
 
 #format file to mp3
@@ -398,3 +414,9 @@ alias format='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1  -c:v
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 # Use ~~ as the trigger sequence instead of the default **
 export FZF_COMPLETION_TRIGGER=',,'
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"

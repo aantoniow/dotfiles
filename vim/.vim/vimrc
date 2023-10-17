@@ -42,7 +42,8 @@ set autoindent
 set ignorecase
 set updatetime=500
 set hidden
-colorscheme solarized
+"colorscheme solarized
+colorscheme monokai
 "colorscheme desert
 "set background=dark
 set background=light

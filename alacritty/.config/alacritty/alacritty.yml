@@ -115,22 +115,22 @@ colors: *dark
 font:
   AppleFontSmoothing: true
   # The size to use.
-  size: 12
+  size: 16
   # The normal (roman) font face to use.
   normal:
-    family: 'SF Mono'
+    family: 'Fira Code'
     # Style can be specified to pick a specific face. Light, Regular, Medium, Bold, SemiBold
-    style: Medium
+    style: Light
 
   # The bold font face
   bold:
-    family: 'SF Mono'
+    family: 'Fira Code'
     # Style can be specified to pick a specific face.
     style: SemiBold
 
   # The italic font face
   italic:
-    family: 'SF Mono'
+    family: 'Fira Code'
     # Style can be specified to pick a specific face.
     style: Italic
 
@@ -138,7 +138,7 @@ font:
   # of as modifying the line spacing, and `offset.x` as modifying the letter
   # spacing.
   offset:
-    x: 2
+    x: 1
     y: 0
 
   # Glyph offset determines the locations of the glyphs within their cells with
@@ -168,7 +168,7 @@ window:
   # Values for `decorations` (macOS only):
   #     - transparent: Title bar, transparent background and title bar buttons
   #     - buttonless: Title bar, transparent background and no title bar buttons
-  opacity: 0.9
+  #opacity: 0.9
   decorations: full
 
 key_bindings:
