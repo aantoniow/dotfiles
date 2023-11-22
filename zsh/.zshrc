@@ -359,8 +359,8 @@ alias nnight="sed -i .log 's/colors: \*light/colors: \*dark/' $HOME/dotfiles/ala
 alias dday="sed -i .log 's/colors: \*dark/colors: \*light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias transs="sed -i .log 's/  opacity: 0.9/  #opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias trans="sed -i .log 's/  #opacity: 0.9/  opacity: 0.9/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias smallfont="sed -i .log 's/ size: 16/ size: 12/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 1/x: 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Light/style: Medium/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
-alias bigfont="sed -i .log 's/ size: 12/ size: 16/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 2/x: 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Medium/style: Light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias smallfont="sed -i .log 's/ size: 13/ size: 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 1/x: 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Light/style: Medium/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
+alias bigfont="sed -i .log 's/ size: 11/ size: 13/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/x: 2/x: 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml && sed -i .log 's/style: Medium/style: Light/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.yml"
 alias solar="sed -i .log 's/colorscheme monokai/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 alias unsolar="sed -i .log 's/colorscheme solarized/colorscheme monokai/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 

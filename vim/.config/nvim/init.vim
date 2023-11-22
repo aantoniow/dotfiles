@@ -60,18 +60,19 @@ let g:netrw_liststyle = 3
 let g:netrw_browse_split = 2
 set path=.,**
 set number
+set relativenumber
 set hlsearch
 set autoindent
 set ignorecase
 set updatetime=200
 set hidden
-set t_Co=256
-let g:solarized_termcolors=256
+"set t_Co=256
+"let g:solarized_termcolors=256
 "autocmd VimEnter * colorscheme desert
 "theme solarized/desert -- george
 "colorscheme desert
-colorscheme solarized
-set bg=light
+colorscheme monokai
+set bg=dark
 set scrolloff=5 "offset after jump (high=middle screen)
 
 set nofixendofline
