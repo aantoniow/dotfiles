@@ -24,6 +24,7 @@ call plug#begin()
     Plug 'hrsh7th/nvim-cmp'
     Plug 'SirVer/ultisnips'
     Plug 'puremourning/vimspector'
+    Plug 'navarasu/onedark.nvim'
 
 call plug#end()
 
@@ -71,7 +72,8 @@ set hidden
 "autocmd VimEnter * colorscheme desert
 "theme solarized/desert -- george
 "colorscheme desert
-colorscheme monokai
+"colorscheme monokai
+colorscheme onedark
 set bg=dark
 set scrolloff=5 "offset after jump (high=middle screen)
 

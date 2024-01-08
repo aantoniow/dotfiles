@@ -1,21 +1,17 @@
-vim.keymap.set('v', "<space>ca", "<ESC><CMD>lua vim.lsp.buf.range_code_action()<CR>",
-{ noremap=true, silent=true, buffer=bufnr, desc = "Code actions" })
+vim.keymap.set('v', "<space>em", "[[<ESC><CMD>lua require('jdtls').extract_method()<CR>]]",opts)
 
-vim.keymap.set('v', "<space>em", [[<ESC><CMD>lua require('jdtls').extract_method(true)<CR>]],
-{ noremap=true, silent=true, buffer=bufnr, desc = "Extract method" })
-
-vim.keymap.set('v', "<space>ev", [[<ESC><CMD>lua require('jdtls').extract_variable(true)<CR>]],
+vim.keymap.set('v', "<space>ev", "[[<ESC><CMD>lua require('jdtls').extract_variable(true)<CR>]]",
 { noremap=true, silent=true, buffer=bufnr, desc = "Extract variable" })
 
-vim.keymap.set('v', "<space>ec", [[<ESC><CMD>lua require('jdtls').extract_constant(true)<CR>]],
+vim.keymap.set('v', "<space>ec", "[[<ESC><CMD>lua require('jdtls').extract_constant(true)<CR>]]",
 { noremap=true, silent=true, buffer=bufnr, desc = "Extract constant" })
 
-vim.keymap.set('v', "<space>ea", [[<ESC><CMD>lua require('jdtls').extract_variable_all(true)<CR>]],
+vim.keymap.set('v', "<space>ea", "[[<ESC><CMD>lua require('jdtls').extract_variable_all(true)<CR>]]",
 { noremap=true, silent=true, buffer=bufnr, desc = "Extract variable_all" })
 
-vim.keymap.set('n', "<space>oi", [[<ESC><CMD>lua require('jdtls').organize_imports()<CR>]],
+vim.keymap.set('n', "<space>oi", "[[<ESC><CMD>lua require('jdtls').organize_imports()<CR>]]",
+{ noremap=true, silent=true, buffer=bufnr, desc = "Organize imports" })
 
-{ noremap=true, silent=true, buffer=bufnr, desc = "Extract method" })
 vim.keymap.set('n', 'gD', '<Cmd>lua vim.lsp.buf.declaration()<CR>', opts)
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
