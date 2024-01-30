@@ -46,12 +46,13 @@ set runtimepath+=/Users/antek/.config/nvim/lua
 lua require('treesitter_config')
 
 syntax enable
+let g:editorconfig = v:true
 set bs=2
 set clipboard=unnamed
-set tabstop=8 "tab width
-set softtabstop=4 "tab width
-set shiftwidth=4
-set expandtab "Spaces instead tabs
+"set tabstop=8 "tab width
+"set softtabstop=4 "tab width
+"set shiftwidth=4
+"set expandtab "Spaces instead tabs
 set enc=utf-8
 set fileencoding=utf-8
 filetype plugin on
