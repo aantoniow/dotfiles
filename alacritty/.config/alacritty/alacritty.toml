@@ -3,7 +3,7 @@ import = [
 ]
 
 [font]
-size = 13
+size = 11
 
 [font.bold]
 family = "Noto Sans Mono"
@@ -18,7 +18,7 @@ family = "Noto Sans Mono"
 style = "Light"
 
 [font.offset]
-x = 1
+x = 2
 y = 0
 
 [[keyboard.bindings]]

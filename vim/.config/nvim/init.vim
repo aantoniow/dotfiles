@@ -150,5 +150,8 @@ nmap <F1> :CocCommand java.debug.vimspector.start<CR>
 "set shell aliases to work within cmp prompt
 set shellcmdflag=-ic
 
+" setup fugitive git blame on a key
+nnoremap gb :G blame<CR>
+
 "debugging lsp
 lua vim.lsp.set_log_level("debug")

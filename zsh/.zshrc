@@ -331,6 +331,7 @@ alias v='vim'
 alias copies='cd ~/project/woodpecker_copies/'
 alias line-checker='python3.9 /Users/antek/project/utilityscripts/line-checker/line-checker.py'
 alias ccd='pwd | pbcopy'
+alias gdziejava="pbpaste | grep \"\.java\" | sed 's/^.* \//\/' | sed 's/\.java.*/\.java/')"
 
 #git aliases
 alias g='git'
@@ -357,8 +358,8 @@ alias watch='watch '
 # changin theme in Alacritty
 alias nnight="sed -i .log 's/solarized.toml/terminal.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
 alias dday="sed -i .log 's/terminal.toml/solarized.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias smallfont="sed -i .log 's/size = 13/size = 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 1/x = 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Light"/style = "Medium"/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias bigfont="sed -i .log 's/size = 11/size = 13/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias smallfont="sed -i .log 's/size = 14/size = 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 1/x = 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Light"/style = "Medium"/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias bigfont="sed -i .log 's/size = 11/size = 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
 alias solar="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 alias unsolar="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 

@@ -70,7 +70,6 @@ config.cmd = {
   '-Declipse.product=org.eclipse.jdt.ls.core.product',
   '-Dlog.protocol=true',
   '-Dlog.level=ALL',
-  '-Xmx4g',
   '--add-modules=ALL-SYSTEM',
   '-javaagent:/usr/local/share/lombok.jar',
   '-XX:+UseParallelGC',
@@ -82,8 +81,8 @@ config.cmd = {
   '-Xlog:disable',
   '--add-opens', 'java.base/java.util=ALL-UNNAMED',
   '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
-  '-jar', '/Users/antek/Documents/eclipse.jdt.costam/plugins/org.eclipse.equinox.launcher_1.6.400.v20210924-0641.jar',
-  '-configuration', '/Users/antek/Documents/eclipse.jdt.costam/config_mac',
+  '-jar', '/Users/antek/Documents/eclipse_settings/plugins/org.eclipse.equinox.launcher_1.6.700.v20231214-2017.jar',
+  '-configuration', '/Users/antek/Documents/eclipse_settings/config_mac_arm',
   '-data', workspace_dir,
 }
 config.on_attach = function(client, bufnr)
@@ -94,12 +93,6 @@ config.on_attach = function(client, bufnr)
   jdtls.setup_dap({hotcodereplace = 'auto'})
   jdtls.setup.add_commands()
   local opts = { silent = true, buffer = bufnr }
-  vim.keymap.set('n', "<C-b>", jdtls.organize_imports, opts)
-  vim.keymap.set('n', "<leader>df", jdtls.test_class, opts)
-  vim.keymap.set('n', "<leader>dn", jdtls.test_nearest_method, opts)
-  vim.keymap.set('n', "crv", jdtls.extract_variable, opts)
-  vim.keymap.set('v', 'crm', [[<ESC><CMD>lua require('jdtls').extract_method(true)<CR>]], opts)
-  vim.keymap.set('n', "crc", jdtls.extract_constant, opts)
   local create_command = vim.api.nvim_buf_create_user_command
   create_command(bufnr, 'W', require('me.lsp.ext').remove_unused_imports, {
     nargs = 0,
