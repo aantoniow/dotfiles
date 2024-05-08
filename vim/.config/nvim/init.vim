@@ -10,6 +10,7 @@ call plug#begin()
     Plug 'neovim/nvim-lspconfig'
     "Plug 'kabouzeid/nvim-lspinstall'
     Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate all'}
+    Plug 'nvim-treesitter/nvim-treesitter-textobjects'
     Plug 'junegunn/fzf.vim'
     Plug 'tpope/vim-fugitive'
     Plug 'mhinz/vim-signify'
@@ -39,7 +40,6 @@ set packpath+=/Users/antek/.config/nvim/lua
 set runtimepath+=/Users/antek/.config/nvim
 set runtimepath+=/Users/antek/.config/nvim/colors
 set runtimepath+=/Users/antek/.config/nvim/plugged
-set runtimepath+=/Users/antek/.config/nvim/lua
 set runtimepath+=/Users/antek/.config/nvim/lua/keymaps.lua
 set runtimepath+=/Users/antek/.config/nvim/lua
 
@@ -118,7 +118,7 @@ nmap <C-P> :FZF<CR>
 nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag --ignore target --ignore \*.class -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.jsp|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore target -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb|\.properties"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
