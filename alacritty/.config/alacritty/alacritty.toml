@@ -6,16 +6,16 @@ import = [
 size = 14
 
 [font.bold]
-family = "Noto Sans Mono"
-style = "SemiBold"
+family = "Code New Roman"
+style = "Bold"
 
 [font.italic]
-family = "Noto Sans Mono"
+family = "Code New Roman"
 style = "Italic"
 
 [font.normal]
-family = "Noto Sans Mono"
-style = "Light"
+family = "Code New Roman"
+style = "Regular"
 
 [font.offset]
 x = 1

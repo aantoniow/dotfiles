@@ -317,15 +317,12 @@ alias dcu1='docker compose --file $DOCK/docker-compose.yml up -d'
 alias dcu2='docker compose --file $DOCK2/docker-compose.yml up -d'
 alias dcu3='docker compose --file $OMNI/docker-compose.yml up sso-login nginx-signup signup -d'
 alias dcuM1='docker compose --file $OMNI/docker-compose.yml up -d'
-alias dcuW='cd $WCORE/infrastructure/docker && docker compose up -d && sleep 1 && cd -'
+alias dcuM1essential='docker compose --file $OMNI/docker-compose.yml up -d iam wra sms mpm ucm gcm'
 alias dcu1s='docker compose --file $DOCK/docker-compose.yml stop '
 alias dcu2s='docker compose --file $DOCK2/docker-compose.yml stop'
 alias dcu3s='docker compose --file $OMNI/docker-compose.yml stop sso-login nginx-signup signup'
-alias dcuWs='cd $WCORE/infrastructure/docker && docker compose stop && sleep 1 && cd -'
 alias dcuM1s='docker compose --file $OMNI/docker-compose.yml stop'
 alias vim='/opt/homebrew/bin/vim'
-#alias vimdiff='/opt/homebrew/bin/vimdiff'
-alias vimdiff='nvim -d'
 alias n='nvim'
 alias v='vim'
 alias copies='cd ~/project/woodpecker_copies/'
@@ -349,7 +346,7 @@ alias gdtl='git difftool --name-only'
 alias glo='git log --oneline --decorate'
 alias gs='git status'
 alias gss='git status -s'
-alias gvim='git mergetool --no-prompt --tool=vimdiff'
+#alias gvim='git mergetool --no-prompt --tool=vimdiff'
 alias grc='git rebase --continue'
 alias gr='git rebase master'
 alias gra='git rebase --abort'
@@ -362,6 +359,7 @@ alias smallfont="sed -i .log 's/size = 14/size = 11/' $HOME/dotfiles/alacritty/.
 alias bigfont="sed -i .log 's/size = 11/size = 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
 alias solar="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 alias unsolar="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias naruto='/Users/antek/Desktop/Arena-Games.app/Contents/MacOS/Arena-Games'
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'

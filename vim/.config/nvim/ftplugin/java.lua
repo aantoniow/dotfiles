@@ -41,6 +41,10 @@ config.settings = {
       },
       useBlocks = true,
     };
+    flags = {
+    	allow_incremental_sync = true,
+    	server_side_fuzzy_completion = true
+    };
     configuration = {
       runtimes = {
         {
@@ -86,17 +90,14 @@ config.cmd = {
   '-data', workspace_dir,
 }
 config.on_attach = function(client, bufnr)
-  require('keymaps').on_attach(client, bufnr, {
-    server_side_fuzzy_completion = true,
-  })
-
+  require('keymaps')
   jdtls.setup_dap({hotcodereplace = 'auto'})
   jdtls.setup.add_commands()
   local opts = { silent = true, buffer = bufnr }
   local create_command = vim.api.nvim_buf_create_user_command
-  create_command(bufnr, 'W', require('me.lsp.ext').remove_unused_imports, {
-    nargs = 0,
-  })
+--  create_command(bufnr, 'W', require('me.lsp.ext').remove_unused_imports, {
+--    nargs = 0,
+--  })
 end
 
 local jar_patterns = {
