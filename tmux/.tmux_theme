@@ -1,7 +1,8 @@
 #### COLOUR (Solarized light)
 
 # default statusbar colors
-set-option -g status-style fg=yellow,bg=#75ac5d #yellow and base2
+#set-option -g status-style fg=yellow,bg=#75ac5d #yellow and base2
+set-option -g status-style bg=default
 
 # default window title colors
 set-window-option -g window-status-style fg=brightyellow,bg=default #base0 and default
