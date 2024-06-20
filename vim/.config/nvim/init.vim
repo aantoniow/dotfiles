@@ -26,6 +26,7 @@ call plug#begin()
     Plug 'SirVer/ultisnips'
     Plug 'puremourning/vimspector'
     Plug 'navarasu/onedark.nvim'
+    Plug 'maxmx03/solarized.nvim'
 
 call plug#end()
 
@@ -41,6 +42,7 @@ set runtimepath+=/Users/antek/.config/nvim
 set runtimepath+=/Users/antek/.config/nvim/colors
 set runtimepath+=/Users/antek/.config/nvim/plugged
 set runtimepath+=/Users/antek/.config/nvim/lua/keymaps.lua
+set runtimepath+=/Users/antek/.config/nvim/lua/solarized.lua
 set runtimepath+=/Users/antek/.config/nvim/lua
 
 lua require('treesitter_config')
@@ -74,9 +76,9 @@ set hidden
 "theme solarized/desert -- george
 "colorscheme desert
 "colorscheme monokai
-colorscheme onedark
-set bg=dark
-set scrolloff=5 "offset after jump (high=middle screen)
+colorscheme solarized
+set bg=light
+set scrolloff=10 "offset after jump (high=middle screen)
 
 set nofixendofline
 
@@ -155,3 +157,4 @@ nnoremap gb :G blame<CR>
 
 "debugging lsp
 lua vim.lsp.set_log_level("debug")
+

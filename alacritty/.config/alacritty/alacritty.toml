@@ -1,20 +1,20 @@
 import = [
-"~/dotfiles/alacritty/.config/alacritty/terminal.toml"
+"~/dotfiles/alacritty/.config/alacritty/solarized.toml"
 ]
 
 [font]
 size = 14
 
 [font.bold]
-family = "Code New Roman"
+family = "SF Mono"
 style = "Bold"
 
 [font.italic]
-family = "Code New Roman"
+family = "SF Mono"
 style = "Italic"
 
 [font.normal]
-family = "Code New Roman"
+family = "SF Mono"
 style = "Regular"
 
 [font.offset]
@@ -46,4 +46,6 @@ args = ["--login"]
 program = "/bin/zsh"
 
 [window]
-decorations = "full"
+decorations = "Full"
+opacity = 1.0
+blur = true

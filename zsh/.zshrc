@@ -309,7 +309,7 @@ alias z18='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-j
 alias j18='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
 alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
 alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
-alias wpmvn='mvn clean install -DskipTests'
+alias wpmvn='mvn clean install -DskipTests -P fast-build-webkit-only'
 alias woodpecker_build='cd /Users/antek/project/woodpecker/woodpecker/woodpecker-shared && mvn clean install -DskipTests && cd - && cd /Users/antek/project/woodpecker/woodpecker/woodpecker-server && mvn clean install -DskipTests && cd -'
 #alias mt='mvn test -Dtest=$1'
 #alias mti='mvn verify -Dit.test=$1'
@@ -355,11 +355,14 @@ alias watch='watch '
 # changin theme in Alacritty
 alias nnight="sed -i .log 's/solarized.toml/terminal.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
 alias dday="sed -i .log 's/terminal.toml/solarized.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias oopacity_on="sed -i .log 's/opacity = 1.0/opacity = 0.6/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias oopacity_off="sed -i .log 's/opacity = 0.6/opacity = 1.0/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
 alias smallfont="sed -i .log 's/size = 14/size = 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 1/x = 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Light"/style = "Medium"/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
 alias bigfont="sed -i .log 's/size = 11/size = 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias solar="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-alias unsolar="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-alias naruto='/Users/antek/Desktop/Arena-Games.app/Contents/MacOS/Arena-Games'
+alias solar_on="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias solar_off="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias naruto='/Users/antek/Desktop/naruto/Arena-Games.app/Contents/MacOS/Arena-Games'
+alias open!='xattr -cr '
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
