@@ -85,8 +85,8 @@ config.cmd = {
   '-Xlog:disable',
   '--add-opens', 'java.base/java.util=ALL-UNNAMED',
   '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
-  '-jar', '/Users/antek/Documents/eclipse_settings/plugins/org.eclipse.equinox.launcher_1.6.700.v20231214-2017.jar',
-  '-configuration', '/Users/antek/Documents/eclipse_settings/config_mac_arm',
+  '-jar', '/Users/antek/Documents/eclipse-settings2/plugins/org.eclipse.equinox.launcher_1.6.900.v20240613-2009.jar',
+  '-configuration', '/Users/antek/Documents/eclipse-settings2/config_mac_arm',
   '-data', workspace_dir,
 }
 config.on_attach = function(client, bufnr)
@@ -101,8 +101,8 @@ config.on_attach = function(client, bufnr)
 end
 
 local jar_patterns = {
-  '/dev/microsoft/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-*.jar',
-  '/Users/antek/Documents/java-debug/com.microsoft.java.debug.core/targetcom.microsoft.java.debug.core-0.44.0.jar'
+  "/Users/antek/dotfiles/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-*.jar",
+  "/Users/antek/dotfiles/vscode-java-test/server/*.jar"
 }
 -- npm install broke for me: https://github.com/npm/cli/issues/2508
 -- So gather the required jars manually; this is based on the gulpfile.js in the vscode-java-test repo

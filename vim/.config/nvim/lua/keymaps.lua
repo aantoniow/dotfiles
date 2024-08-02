@@ -12,10 +12,9 @@ vim.keymap.set('v', "<space>ea", "[[<ESC><CMD>lua require('jdtls').extract_varia
 vim.keymap.set('n', "<space>oi", "[[<ESC><CMD>lua require('jdtls').organize_imports()<CR>]]",
 { noremap=true, silent=true, buffer=bufnr, desc = "Organize imports" })
 
-vim.keymap.set('n', 'gD', '<Cmd>lua vim.lsp.buf.declaration()<CR>', opts)
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
-vim.keymap.set('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<CR>', opts)
+vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
 --vim.keymap.set('n', '<space>D', '<cmd>lua vim.lsp.buf.type_definition()<CR>', opts)
 vim.keymap.set('n', '<space>r', '<cmd>lua vim.lsp.buf.rename()<CR>', opts)
 vim.keymap.set('n', '<space>q', '<cmd>lua vim.lsp.buf.format()<CR>', opts)
@@ -26,5 +25,7 @@ vim.keymap.set('n', '[g', '<cmd>lua vim.diagnostic.goto_prev({ border = "rounded
 vim.keymap.set('n', ']g', '<cmd>lua vim.diagnostic.goto_next({ border = "rounded" })<CR>', opts)
 vim.keymap.set('n', '<space>ld', '<cmd>lua vim.lsp.diagnostic.set_loclist()<CR>', opts)
 vim.keymap.set('n', '<space>a', '<cmd>lua vim.lsp.buf.code_action()<CR>', opts)
-vim.keymap.set('n', '<space>m', ':Git mergetool<CR>', opts)
-vim.keymap.set('n', '<space>g', ':Gvdiffsplit!<CR>', opts)
+vim.keymap.set('n', '<space>gm', ':Git mergetool<CR>', opts)
+vim.keymap.set('n', '<space>gd', ':Gvdiffsplit!<CR>', opts)
+vim.keymap.set('n', '<space>gl', ':Git log --oneline<CR>', opts)
+vim.keymap.set('n', '<space>gg', ':Git<CR>', opts)

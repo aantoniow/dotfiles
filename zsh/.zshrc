@@ -226,9 +226,9 @@ alias lg='ls -lAFGh | grep -v $1'
 
 # bonfire aliases
 alias bonerr='bonfire --node prod "Severity:(ERROR OR FATAL) OR _exists_:StackTrace" -e _id -e name'
-alias b.ref="bonfire --node ref"
+alias b.refall="bonfire --node ref"
 alias b.prod="bonfire --node prod"
-alias b.test="bonfire --node test"
+alias b.testall="bonfire --node test"
 alias b='bonfire --node '
 
 alias checkErrors='bonfire -e shard -e facility -e name -e correlation_id '\''level:1 OR level:2 OR level:3 AND NOT facility:(warm-up-core OR warm-up-worker)'\'' --node '
@@ -272,6 +272,17 @@ alias b.ref.gw="bonfire --node ref 'facility:gateway'"
 alias b.ref.gcm="bonfire --node ref 'facility:gateway-cache-manager'"
 alias b.ref.scm="bonfire --node ref 'facility:system-config-manager'"
 alias b.ref.ucm="bonfire --node ref 'facility:user-config-manager'"
+alias b.ref="bonfire --node ref 'name:ref'"
+alias b.ref1="bonfire --node ref 'name:ref1'"
+alias b.ref1a="bonfire --node ref 'name:ref1a'"
+alias b.ref1b="bonfire --node ref 'name:ref1b'"
+alias b.ref1c="bonfire --node ref 'name:ref1c'"
+alias b.ref1d="bonfire --node ref 'name:ref1d'"
+alias b.ref1e="bonfire --node ref 'name:ref1e'"
+alias b.ref1f="bonfire --node ref 'name:ref1f'"
+alias b.ref1g="bonfire --node ref 'name:ref1g'"
+alias b.ref1h="bonfire --node ref 'name:ref1h'"
+alias b.ref1i="bonfire --node ref 'name:ref1i'"
 
 # bonfire quick checks test
 alias b.test.pds="bonfire --node test 'facility:pipedrive-data-synchronizer'"
@@ -288,10 +299,22 @@ alias b.test.bpv2="bonfire --node test 'facility:bouncer-prospect-verifier AND s
 alias b.test.wuc="bonfire --node test 'facility:warm-up-core'"
 alias b.test.wuw="bonfire --node test 'facility:warm-up-worker'"
 alias b.test.ods="bonfire --node test 'facility:office-data-synchronizer'"
-alias b.test.gw="bonfire --node ref 'facility:gateway'"
+alias b.test.gw="bonfire --node test 'facility:gateway'"
 alias b.test.gcm="bonfire --node test 'facility:gateway-cache-manager'"
 alias b.test.scm="bonfire --node test 'facility:system-config-manager'"
-alias b.test.ucm="bonfire --node ref 'facility:user-config-manager'"
+alias b.test.ucm="bonfire --node test 'facility:user-config-manager'"
+alias b.test="bonfire --node test 'name:test'"
+alias b.test1="bonfire --node test 'name:test1'"
+alias b.test1a="bonfire --node test 'name:test1a'"
+alias b.test1b="bonfire --node test 'name:test1b'"
+alias b.test1c="bonfire --node test 'name:test1c'"
+alias b.test1d="bonfire --node test 'name:test1d'"
+alias b.test1e="bonfire --node test 'name:test1e'"
+alias b.test1f="bonfire --node test 'name:test1f'"
+alias b.test1g="bonfire --node test 'name:test1g'"
+alias b.test1h="bonfire --node test 'name:test1h'"
+alias b.test1i="bonfire --node test 'name:test1i'"
+
 
 alias ax='tmuxinator'
 alias fzf='fzf --height=10'
@@ -309,7 +332,7 @@ alias z18='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-j
 alias j18='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
 alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
 alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
-alias wpmvn='mvn clean install -DskipTests -P fast-build-webkit-only'
+alias wpmvn='mvn clean install -DskipTests -P fast-build-firefox-only'
 alias woodpecker_build='cd /Users/antek/project/woodpecker/woodpecker/woodpecker-shared && mvn clean install -DskipTests && cd - && cd /Users/antek/project/woodpecker/woodpecker/woodpecker-server && mvn clean install -DskipTests && cd -'
 #alias mt='mvn test -Dtest=$1'
 #alias mti='mvn verify -Dit.test=$1'
@@ -353,14 +376,14 @@ alias gra='git rebase --abort'
 alias watch='watch '
 
 # changin theme in Alacritty
-alias nnight="sed -i .log 's/solarized.toml/terminal.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias dday="sed -i .log 's/terminal.toml/solarized.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias oopacity_on="sed -i .log 's/opacity = 1.0/opacity = 0.6/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias oopacity_off="sed -i .log 's/opacity = 0.6/opacity = 1.0/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias smallfont="sed -i .log 's/size = 14/size = 11/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 1/x = 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Light"/style = "Medium"/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias bigfont="sed -i .log 's/size = 11/size = 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias solar_on="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-alias solar_off="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias nnight="sed -i .log 's/cyberdream-light.toml/cyberdream.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias dday="sed -i .log 's/cyberdream.toml/cyberdream-light.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+alias oopacity_on="sed -i .log 's/opacity = 1.0/opacity = 0.7/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias oopacity_off="sed -i .log 's/opacity = 0.7/opacity = 1.0/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias smallfont="sed -i .log 's/size = 18/size = 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 1/x = 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Light"/style = "Medium"/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+alias bigfont="sed -i .log 's/size = 14/size = 18/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
+#alias solar_on="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
+#alias solar_off="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
 alias naruto='/Users/antek/Desktop/naruto/Arena-Games.app/Contents/MacOS/Arena-Games'
 alias open!='xattr -cr '
 

@@ -27,6 +27,8 @@ call plug#begin()
     Plug 'puremourning/vimspector'
     Plug 'navarasu/onedark.nvim'
     Plug 'maxmx03/solarized.nvim'
+    Plug 'mfussenegger/nvim-dap'
+    Plug 'scottmckendry/cyberdream.nvim'
 
 call plug#end()
 
@@ -37,10 +39,12 @@ set rtp+=/usr/local/opt/fzf
 
 set packpath+=/Users/antek/.config/nvim
 set packpath+=/Users/antek/.config/nvim/plugged
+set packpath+=/Users/antek/.config/nvim/plug-config
 set packpath+=/Users/antek/.config/nvim/lua
 set runtimepath+=/Users/antek/.config/nvim
 set runtimepath+=/Users/antek/.config/nvim/colors
 set runtimepath+=/Users/antek/.config/nvim/plugged
+set runtimepath+=/Users/antek/.config/nvim/plug-config
 set runtimepath+=/Users/antek/.config/nvim/lua/keymaps.lua
 set runtimepath+=/Users/antek/.config/nvim/lua/solarized.lua
 set runtimepath+=/Users/antek/.config/nvim/lua
@@ -76,7 +80,8 @@ set hidden
 "theme solarized/desert -- george
 "colorscheme desert
 "colorscheme monokai
-colorscheme solarized
+colorscheme cyberdream
+source $HOME/.config/nvim/plug-config/cyberdream.lua
 set bg=light
 set scrolloff=10 "offset after jump (high=middle screen)
 
@@ -86,6 +91,8 @@ set nofixendofline
 set lazyredraw
 set nowrap "turn off word wrapping
 "set noincsearch "turn off moving while typing in search
+
+set wildignore+=*.class,*/target/*,*/node_modules/*
 
 "godsend mappings :d
 "mappings for selection and then after indent > or <, it keeps selection 
@@ -103,7 +110,7 @@ nnoremap ]Q :clast<cr>
 nnoremap [Q :cfirst<cr>
 
 " rebind H to grep word under cursor useful without LSP
-nnoremap <C-H> :grep! "\b<C-R><C-W>\b"<CR>:cw<CR>
+nnoremap <C-H> :silent grep! "\b<C-R><C-W>\b"<CR>:cw<CR>:redr!<CR>
 
 " bind ctrl_l to :noh (refresh)
 nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
@@ -125,7 +132,7 @@ let $FZF_DEFAULT_COMMAND = 'ag --ignore target -g "\.yaml|\.sh|\.java|\.xml|\.md
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')
   " Use ag over grep
-  set grepprg=ag\ --vimgrep\ $*
+  set grepprg=ag\ --silent\ --vimgrep\ $*
   set grepformat=%f:%l:%c:%m
 endif
 
