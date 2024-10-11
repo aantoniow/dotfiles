@@ -29,10 +29,13 @@ call plug#begin()
     Plug 'maxmx03/solarized.nvim'
     Plug 'mfussenegger/nvim-dap'
     Plug 'scottmckendry/cyberdream.nvim'
+    Plug 'echasnovski/mini.animate'
 
 call plug#end()
 
 source $HOME/.config/nvim/plug-config/auto-cmp.lua
+source $HOME/.config/nvim/lua/minianimations.lua
+
 
 " Add FZF to vim &runpath
 set rtp+=/usr/local/opt/fzf
@@ -50,6 +53,7 @@ set runtimepath+=/Users/antek/.config/nvim/lua/solarized.lua
 set runtimepath+=/Users/antek/.config/nvim/lua
 
 lua require('treesitter_config')
+" lua require('mini.animate')
 
 syntax enable
 let g:editorconfig = v:true
@@ -82,7 +86,7 @@ set hidden
 "colorscheme monokai
 colorscheme cyberdream
 source $HOME/.config/nvim/plug-config/cyberdream.lua
-set bg=light
+set bg=dark
 set scrolloff=10 "offset after jump (high=middle screen)
 
 set nofixendofline
@@ -109,6 +113,9 @@ nnoremap [q :cprev<cr>
 nnoremap ]Q :clast<cr>
 nnoremap [Q :cfirst<cr>
 
+nnoremap H gT
+nnoremap L gt
+
 " rebind H to grep word under cursor useful without LSP
 nnoremap <C-H> :silent grep! "\b<C-R><C-W>\b"<CR>:cw<CR>:redr!<CR>
 
@@ -127,7 +134,7 @@ nmap <C-P> :FZF<CR>
 nmap <C-S> :Buffers<CR>
 let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
 "Im testing whether I can filter out '.class' files
-let $FZF_DEFAULT_COMMAND = 'ag --ignore target -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb|\.properties"'
+let $FZF_DEFAULT_COMMAND = 'ag --ignore target -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb|\.properties|\.sql"'
 
 " The Silver Searcher config ------------------------------------------------
 if executable('ag')

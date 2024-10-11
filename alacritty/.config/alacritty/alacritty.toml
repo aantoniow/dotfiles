@@ -1,21 +1,21 @@
 import = [
-"~/dotfiles/alacritty/.config/alacritty/cyberdream-light.toml"
+"~/dotfiles/alacritty/.config/alacritty/cyberdream.toml"
 ]
 
 [font]
 size = 14
 
 [font.bold]
-family = "Tamzen"
+family = "Code New Roman"
 style = "Bold"
 
 [font.italic]
-family = "Tamzen"
+family = "Code New Roman"
 style = "Italic"
 
 [font.normal]
-family = "Tamzen"
-style = "Medium"
+family = "Code New Roman"
+style = "Regular"
 
 [font.offset]
 x = 2

@@ -181,6 +181,7 @@ DOCK2='/Users/antek/project/office/dev/docker'
 OFFICE='/Users/antek/project/office'
 IAM='/Users/antek/project/iam'
 ODS='/Users/antek/project/OfficeDataSynchronizer'
+BPV='/Users/antek/project/bouncerprospectverifier'
 SMS='/Users/antek/project/system-mail-sender'
 PDS='/Users/antek/project/pipedrivedatasynchronizer'
 WPK8S='/Users/antek/project/wp-k8s'
@@ -205,24 +206,25 @@ alias iam='cd $IAM'
 alias scm='cd $SCM'
 alias ucm='cd $UCM'
 alias ods='cd $ODS'
+alias bpv=' cd $BPV'
 alias sms='cd $SMS'
 alias pds='cd $PDS'
 alias wpk8s='cd $WPK8S'
 alias wra='cd $WRA'
 alias plm='cd $PLM'
-alias dotfil='cd $DOTFILES'
+alias dot='cd $DOTFILES'
 alias mpm='cd $MPM'
 alias wuc='cd $WUC'
 alias wuw='cd $WUW'
 alias wfs='cd $WFS'
-alias sqlwarmup='cd ~/project/sh_files/warmup/ && vim warmup_check.sql'
-alias checkCore='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-core) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
-alias checkWorker='bonfire -@ '\''1 day ago'\'' '\''facility:(warm-up-worker) AND (level:1 OR level:2 OR level:3 OR level:4 OR level:5)'\'' --node prod -n 10000'
 
-alias ccsv='/Users/antek/project/scripts/csv_creator.bash'
+# ls aliases
 alias l='ls -lAFGh --color=auto'
 alias ll='ls -gFGh --color=auto'
-alias lg='ls -lAFGh | grep -v $1'
+alias lv='ls -lAFGh | grep -v $1'
+
+#less alias
+alias less='less -i'
 
 # bonfire aliases
 alias bonerr='bonfire --node prod "Severity:(ERROR OR FATAL) OR _exists_:StackTrace" -e _id -e name'
@@ -272,7 +274,8 @@ alias b.ref.gw="bonfire --node ref 'facility:gateway'"
 alias b.ref.gcm="bonfire --node ref 'facility:gateway-cache-manager'"
 alias b.ref.scm="bonfire --node ref 'facility:system-config-manager'"
 alias b.ref.ucm="bonfire --node ref 'facility:user-config-manager'"
-alias b.ref="bonfire --node ref 'name:ref'"
+alias b.ref="bonfire --node ref "
+alias b.ref0="bonfire --node ref 'name:ref'"
 alias b.ref1="bonfire --node ref 'name:ref1'"
 alias b.ref1a="bonfire --node ref 'name:ref1a'"
 alias b.ref1b="bonfire --node ref 'name:ref1b'"
@@ -303,7 +306,8 @@ alias b.test.gw="bonfire --node test 'facility:gateway'"
 alias b.test.gcm="bonfire --node test 'facility:gateway-cache-manager'"
 alias b.test.scm="bonfire --node test 'facility:system-config-manager'"
 alias b.test.ucm="bonfire --node test 'facility:user-config-manager'"
-alias b.test="bonfire --node test 'name:test'"
+alias b.test="bonfire --node test"
+alias b.test0="bonfire --node test 'name:test'"
 alias b.test1="bonfire --node test 'name:test1'"
 alias b.test1a="bonfire --node test 'name:test1a'"
 alias b.test1b="bonfire --node test 'name:test1b'"
@@ -331,7 +335,7 @@ alias j17='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jd
 alias z18='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
 alias j18='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
 alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
-alias spdebug='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
+alias spdebug='mvn spring-boot:run -Dcheckstyle.skip -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
 alias wpmvn='mvn clean install -DskipTests -P fast-build-firefox-only'
 alias woodpecker_build='cd /Users/antek/project/woodpecker/woodpecker/woodpecker-shared && mvn clean install -DskipTests && cd - && cd /Users/antek/project/woodpecker/woodpecker/woodpecker-server && mvn clean install -DskipTests && cd -'
 #alias mt='mvn test -Dtest=$1'
@@ -429,7 +433,8 @@ alias youtube_download_with_format='python3 /usr/local/bin/youtube-dl -F $1'
 # a potem "-f i liczba wyboru z poprzedniej komendy"
 
 #format file to mp3
-alias format='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1  -c:v copy -c:a libmp3lame -q:a 4 $2"'
+alias format_mp3='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1  -c:v copy -c:a libmp3lame -q:a 4 $2"'
+alias format_gif='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1 -pix_fmt rgb24 $2"'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
