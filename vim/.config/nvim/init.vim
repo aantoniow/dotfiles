@@ -8,7 +8,6 @@ endif
 call plug#begin()
     Plug 'mfussenegger/nvim-jdtls'
     Plug 'neovim/nvim-lspconfig'
-    "Plug 'kabouzeid/nvim-lspinstall'
     Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate all'}
     Plug 'nvim-treesitter/nvim-treesitter-textobjects'
     Plug 'junegunn/fzf.vim'
@@ -16,7 +15,6 @@ call plug#begin()
     Plug 'mhinz/vim-signify'
     Plug 'tpope/vim-surround'
     Plug 'preservim/nerdtree'
-    "Plug 'justinmk/vim-sneak'
     Plug 'easymotion/vim-easymotion'
     Plug 'hrsh7th/cmp-nvim-lsp'
     Plug 'hrsh7th/cmp-buffer'
@@ -24,17 +22,23 @@ call plug#begin()
     Plug 'hrsh7th/cmp-cmdline'
     Plug 'hrsh7th/nvim-cmp'
     Plug 'SirVer/ultisnips'
-    Plug 'puremourning/vimspector'
     Plug 'navarasu/onedark.nvim'
     Plug 'maxmx03/solarized.nvim'
+    Plug 'TamaMcGlinn/quickfixdd'
+
+    "dap plugin and some additional plugins
     Plug 'mfussenegger/nvim-dap'
+    Plug 'rcarriga/nvim-dap-ui'
+    Plug 'nvim-neotest/nvim-nio'
+
     Plug 'scottmckendry/cyberdream.nvim'
-    Plug 'echasnovski/mini.animate'
+    "Plug 'echasnovski/mini.animate'
 
 call plug#end()
 
 source $HOME/.config/nvim/plug-config/auto-cmp.lua
-source $HOME/.config/nvim/lua/minianimations.lua
+"source $HOME/.config/nvim/lua/minianimations.lua
+source $HOME/.config/nvim/lua/nvim-dap-ui.lua
 
 
 " Add FZF to vim &runpath
@@ -53,6 +57,7 @@ set runtimepath+=/Users/antek/.config/nvim/lua/solarized.lua
 set runtimepath+=/Users/antek/.config/nvim/lua
 
 lua require('treesitter_config')
+lua require('templates')
 " lua require('mini.animate')
 
 syntax enable
@@ -86,8 +91,12 @@ set hidden
 "colorscheme monokai
 colorscheme cyberdream
 source $HOME/.config/nvim/plug-config/cyberdream.lua
-set bg=dark
+set bg=light
 set scrolloff=10 "offset after jump (high=middle screen)
+
+"folding
+"set foldmethod=expr
+"set foldexpr=nvim_treesitter#foldexpr()
 
 set nofixendofline
 
@@ -125,14 +134,17 @@ nnoremap <silent> <C-L> :nohlsearch<CR><C-L>
 nnoremap <silent> <C-K> :Lines<CR><C-K>
 " bind ctrl_j to :BLines (search through current buffer)
 nnoremap <silent> <C-J> :BLines<CR><C-J>
-" bind ctrl_j to :GFiles? (search through files git-status)
-nnoremap <silent> <C-G> :GFiles?<CR><C-G>
 
 "FZF config------------------------------------------------------------------
-"Map FZF to ctrlp
-nmap <C-P> :FZF<CR>
+"Map FZF to ctrl_p
+nmap <C-F> :FZF<CR>
+nmap <C-G> :Git<CR>
 nmap <C-S> :Buffers<CR>
-let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.5}}
+let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.7, 'relative': v:true }}
+let g:fzf_preview_window = []
+
+"testing : to ;
+" nmap ; :
 "Im testing whether I can filter out '.class' files
 let $FZF_DEFAULT_COMMAND = 'ag --ignore target -g "\.yaml|\.sh|\.java|\.xml|\.md|\.less|\.py|\.cpp|\.c|\.php|\.cs|\.h|\.pl|\.cgi|\.cfg|\.dll|\.rb|\.properties|\.sql"'
 
@@ -160,15 +172,12 @@ nmap <Leader><Leader>s <Plug>(easymotion-overwin-f2)
 map <Leader><Leader>l <Plug>(easymotion-bd-jk)
 nmap <Leader><Leader>l <Plug>(easymotion-overwin-line)
 
-" Vimspector Java debugger config
-nmap <F1> :CocCommand java.debug.vimspector.start<CR>
-
 "set shell aliases to work within cmp prompt
 set shellcmdflag=-ic
 
 " setup fugitive git blame on a key
 nnoremap gb :G blame<CR>
 
-"debugging lsp
-lua vim.lsp.set_log_level("debug")
+" Lower level ONLY FOR DEBUGGING!
+lua vim.lsp.set_log_level("ERROR")
 

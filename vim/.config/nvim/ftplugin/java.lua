@@ -1,4 +1,5 @@
 local jdtls = require('jdtls')
+local home = vim.env.HOME -- Get the home directory
 local root_markers = {'gradlew', '.git', 'pom.xml'}
 local root_dir = require('jdtls.setup').find_root(root_markers)
 local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ':p:h:t')
@@ -8,24 +9,19 @@ config.settings = {
   java = {
     signatureHelp = { enabled = true };
     contentProvider = { preferred = 'fernflower' };
+    format = {enabled = true};
     completion = {
-      favoriteStaticMembers = {
-        "org.hamcrest.MatcherAssert.assertThat",
-        "org.hamcrest.Matchers.*",
-        "org.hamcrest.CoreMatchers.*",
-        "org.junit.jupiter.api.Assertions.*",
-        "java.util.Objects.requireNonNull",
-        "java.util.Objects.requireNonNullElse",
-        "org.mockito.Mockito.*"
-      },
-      filteredTypes = {
-        "com.sun.*",
-        "io.micrometer.shaded.*",
-        "java.awt.*",
-        "jdk.*",
-        "sun.*",
-      },
-    };
+      triggerCharacters = { ".", "@" },
+      importOrder = {
+        "java",
+	"javax",
+	"org",
+	"com",
+	"co",
+	"io",
+	"lombok"
+			};
+    },
     sources = {
       organizeImports = {
         starThreshold = 9999;
@@ -67,8 +63,9 @@ config.settings = {
     };
   };
 }
+--   '/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64/bin/java',
 config.cmd = {
-  '/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64/bin/java',
+  '/Library/Java/JavaVirtualMachines/zulu21.36.17-ca-jdk21.0.4-macosx_aarch64/bin/java',
   '-Declipse.application=org.eclipse.jdt.ls.core.id1',
   '-Dosgi.bundles.defaultStartLevel=4',
   '-Declipse.product=org.eclipse.jdt.ls.core.product',
@@ -89,9 +86,32 @@ config.cmd = {
   '-configuration', '/Users/antek/Documents/eclipse-settings2/config_mac_arm',
   '-data', workspace_dir,
 }
+
+local bundles = {
+  vim.fn.glob("/Users/antek/dotfiles/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-*.jar", 1),
+}
+
+-- This is the new part
+vim.list_extend(bundles, vim.split(vim.fn.glob("/path/to/microsoft/vscode-java-test/server/*.jar", 1), "\n"))
+config['init_options'] = {
+  bundles = bundles;
+}
+
+local extendedClientCapabilities = jdtls.extendedClientCapabilities;
+extendedClientCapabilities.resolveAdditionalTextEditsSupport = true;
+
+config.init_options = {
+  bundles = bundles,
+  extendedClientCapabilities = jdtls.extendedClientCapabilities,
+}
+-- mute; having progress reports is enough
+--config.handlers['language/status'] = function() end
+--
+-- Needed for debugging
 config.on_attach = function(client, bufnr)
-  require('keymaps')
+  require("keymaps")
   jdtls.setup_dap({hotcodereplace = 'auto'})
+  require("jdtls.dap").setup_dap_main_class_configs()
   jdtls.setup.add_commands()
   local opts = { silent = true, buffer = bufnr }
   local create_command = vim.api.nvim_buf_create_user_command
@@ -99,49 +119,5 @@ config.on_attach = function(client, bufnr)
 --    nargs = 0,
 --  })
 end
-
-local jar_patterns = {
-  "/Users/antek/dotfiles/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-*.jar",
-  "/Users/antek/dotfiles/vscode-java-test/server/*.jar"
-}
--- npm install broke for me: https://github.com/npm/cli/issues/2508
--- So gather the required jars manually; this is based on the gulpfile.js in the vscode-java-test repo
-local plugin_path = '/dev/microsoft/vscode-java-test/java-extension/com.microsoft.java.test.plugin.site/target/repository/plugins/'
-local bundle_list = vim.tbl_map(
-  function(x) return require('jdtls.path').join(plugin_path, x) end,
-  {
-    'org.eclipse.jdt.junit4.runtime_*.jar',
-    'org.eclipse.jdt.junit5.runtime_*.jar',
-    'org.junit.jupiter.api*.jar',
-    'org.junit.jupiter.engine*.jar',
-    'org.junit.jupiter.migrationsupport*.jar',
-    'org.junit.jupiter.params*.jar',
-    'org.junit.vintage.engine*.jar',
-    'org.opentest4j*.jar',
-    'org.junit.platform.commons*.jar',
-    'org.junit.platform.engine*.jar',
-    'org.junit.platform.launcher*.jar',
-    'org.junit.platform.runner*.jar',
-    'org.junit.platform.suite.api*.jar',
-    'org.apiguardian*.jar'
-  }
-)
-vim.list_extend(jar_patterns, bundle_list)
-local bundles = {}
-for _, jar_pattern in ipairs(jar_patterns) do
-  for _, bundle in ipairs(vim.split(vim.fn.glob(jar_pattern), '\n')) do
-    if not vim.endswith(bundle, 'com.microsoft.java.test.runner-jar-with-dependencies.jar')
-      and not vim.endswith(bundle, 'com.microsoft.java.test.runner.jar') then
-      table.insert(bundles, bundle)
-    end
-  end
-end
-local extendedClientCapabilities = jdtls.extendedClientCapabilities;
-extendedClientCapabilities.resolveAdditionalTextEditsSupport = true;
-config.init_options = {
-  bundles = bundles;
-  extendedClientCapabilities = extendedClientCapabilities;
-}
--- mute; having progress reports is enough
---config.handlers['language/status'] = function() end
+--
 jdtls.start_or_attach(config)

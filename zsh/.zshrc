@@ -34,19 +34,20 @@ export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-mac
 export PATH=$JAVA_HOME/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export TERM="xterm-256color"
+#export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
 export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
 export ECLIPSE_HOME="/Applications/Eclipse.app/Contents/Eclipse"
 #export _JAVA_OPTIONS=-Xmx3072m
 export PGPASSFILE="/Users/antek/.pgpass"
 export EDITOR='nvim'
-#export PAGER="vim -R -u ~/.vimrc_psql -"
+# export PAGER="vim -u ~/.vimrc_psql -"
+# export PAGER="vim -R -c 'set foldmethod=syntax' --clean - "
+export LESS="-XFR"
 
 # Should set proper colors while in tmux and while not
-export TERM=xterm-256color
-[ -n "$TMUX" ] && export TERM=screen-256color
-
+#export TERM="xterm-256color"
+#[ -n "$TMUX" ] && export TERM="screen-256color"
 
 #turn on trackpad acceleration
 #defaults write -g com.apple.trackpad.scaling 1
@@ -171,225 +172,12 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 #
-#~/.profile aliases + my global variables
-WOOD='/Users/antek/project/woodpecker'
-UTILS='/Users/antek/project/utilityscripts'
-BONFIR='/Users/antek/project/utilityscripts/bonfire/'
-DOCK='/Users/antek/project/woodpecker/woodpecker/dev'
-OMNI='/Users/antek/project/woodpecker/woodpecker/dev/omni-compose'
-DOCK2='/Users/antek/project/office/dev/docker'
-OFFICE='/Users/antek/project/office'
-IAM='/Users/antek/project/iam'
-ODS='/Users/antek/project/OfficeDataSynchronizer'
-BPV='/Users/antek/project/bouncerprospectverifier'
-SMS='/Users/antek/project/system-mail-sender'
-PDS='/Users/antek/project/pipedrivedatasynchronizer'
-WPK8S='/Users/antek/project/wp-k8s'
-WRA='/Users/antek/project/woodpecker-rest-api'
-PLM='/Users/antek/project/promo-links-manager'
-DOTFILES='/Users/antek/dotfiles'
-MPM='/Users/antek/project/mail-proxy-manager'
-WUW='/Users/antek/project/warm-up/warm-up-worker'
-WUC='/Users/antek/project/warm-up/warm-up-core'
-WFS='/users/antek/project/woodpeckerforsales'
-SCM='/Users/antek/project/system-config-manager'
-UCM='/Users/antek/project/user-config-manager/'
 
-alias wood='cd $WOOD'
-alias utils='cd $UTILS'
-alias bonfir='cd $BONFIR'
-alias dock='cd $DOCK'
-alias omni='cd $OMNI'
-alias dock2='cd $DOCK2'
-alias office='cd $OFFICE'
-alias iam='cd $IAM'
-alias scm='cd $SCM'
-alias ucm='cd $UCM'
-alias ods='cd $ODS'
-alias bpv=' cd $BPV'
-alias sms='cd $SMS'
-alias pds='cd $PDS'
-alias wpk8s='cd $WPK8S'
-alias wra='cd $WRA'
-alias plm='cd $PLM'
-alias dot='cd $DOTFILES'
-alias mpm='cd $MPM'
-alias wuc='cd $WUC'
-alias wuw='cd $WUW'
-alias wfs='cd $WFS'
+#################################################################################
+if [ -f ~/.aliasesrc ]; then
+    . ~/.aliasesrc
+fi
 
-# ls aliases
-alias l='ls -lAFGh --color=auto'
-alias ll='ls -gFGh --color=auto'
-alias lv='ls -lAFGh | grep -v $1'
-
-#less alias
-alias less='less -i'
-
-# bonfire aliases
-alias bonerr='bonfire --node prod "Severity:(ERROR OR FATAL) OR _exists_:StackTrace" -e _id -e name'
-alias b.refall="bonfire --node ref"
-alias b.prod="bonfire --node prod"
-alias b.testall="bonfire --node test"
-alias b='bonfire --node '
-
-alias checkErrors='bonfire -e shard -e facility -e name -e correlation_id '\''level:1 OR level:2 OR level:3 AND NOT facility:(warm-up-core OR warm-up-worker)'\'' --node '
-alias checkWarn='bonfire -e shard -e facility -e name -e correlation_id  '\''level:1 OR level:2 OR level:3 OR level:4 OR level:5'\'' --node '
-
-# bonfire quick checks
-alias b.prod.pds="bonfire --node prod 'facility:pipedrive-data-synchronizer'"
-alias b.prod.iam="bonfire --node prod 'facility:iam'"
-alias b.prod.office="bonfire --node prod 'facility:office'"
-alias b.prod.mpm="bonfire --node prod 'facility:mail-proxy-manager'"
-alias b.prod.sms="bonfire --node prod 'facility:system-mail-sender'"
-alias b.prod.wra1="bonfire --node prod 'facility:woodpecker-rest-api AND shard:1'"
-alias b.prod.wra2="bonfire --node prod 'facility:woodpecker-rest-api AND shard:2'"
-alias b.prod.plm="bonfire --node prod 'facility:promo-links-manager'"
-alias b.prod.fgd="bonfire --node prod 'facility:file-generate-daemon'"
-alias b.prod.bpv1="bonfire --node prod 'facility:bouncer-prospect-verifier AND shard:1'"
-alias b.prod.bpv2="bonfire --node prod 'facility:bouncer-prospect-verifier AND shard:2'"
-alias b.prod.wuc="bonfire --node prod 'facility:warm-up-core'"
-alias b.prod.wuw="bonfire --node prod 'facility:warm-up-worker'"
-alias b.prod.ods="bonfire --node prod 'facility:office-data-synchronizer'"
-alias b.prod.gw="bonfire --node prod 'facility:gateway'"
-alias b.prod.gcm="bonfire --node prod 'facility:gateway-cache-manager'"
-alias b.prod.scm="bonfire --node prod 'facility:system-config-manager'"
-
-# bonfire quick checks ref
-alias b.ref.pds="bonfire --node ref 'facility:pipedrive-data-synchronizer'"
-alias b.ref.iam="bonfire --node ref 'facility:iam'"
-alias b.ref.office="bonfire --node ref 'facility:office'"
-alias b.ref.mpm="bonfire --node ref 'facility:mail-proxy-manager'"
-alias b.ref.sms="bonfire --node ref 'facility:system-mail-sender'"
-alias b.ref.wra1="bonfire --node ref 'facility:woodpecker-rest-api AND shard:1'"
-alias b.ref.wra2="bonfire --node ref 'facility:woodpecker-rest-api AND shard:2'"
-alias b.ref.plm="bonfire --node ref 'facility:promo-links-manager'"
-alias b.ref.fgd="bonfire --node ref 'facility:file-generate-daemon'"
-alias b.ref.bpv1="bonfire --node ref 'facility:bouncer-prospect-verifier AND shard:1'"
-alias b.ref.bpv2="bonfire --node ref 'facility:bouncer-prospect-verifier AND shard:2'"
-alias b.ref.wuc="bonfire --node ref 'facility:warm-up-core'"
-alias b.ref.wuw="bonfire --node ref 'facility:warm-up-worker'"
-alias b.ref.ods="bonfire --node ref 'facility:office-data-synchronizer'"
-alias b.ref.gw="bonfire --node ref 'facility:gateway'"
-alias b.ref.gcm="bonfire --node ref 'facility:gateway-cache-manager'"
-alias b.ref.scm="bonfire --node ref 'facility:system-config-manager'"
-alias b.ref.ucm="bonfire --node ref 'facility:user-config-manager'"
-alias b.ref="bonfire --node ref "
-alias b.ref0="bonfire --node ref 'name:ref'"
-alias b.ref1="bonfire --node ref 'name:ref1'"
-alias b.ref1a="bonfire --node ref 'name:ref1a'"
-alias b.ref1b="bonfire --node ref 'name:ref1b'"
-alias b.ref1c="bonfire --node ref 'name:ref1c'"
-alias b.ref1d="bonfire --node ref 'name:ref1d'"
-alias b.ref1e="bonfire --node ref 'name:ref1e'"
-alias b.ref1f="bonfire --node ref 'name:ref1f'"
-alias b.ref1g="bonfire --node ref 'name:ref1g'"
-alias b.ref1h="bonfire --node ref 'name:ref1h'"
-alias b.ref1i="bonfire --node ref 'name:ref1i'"
-
-# bonfire quick checks test
-alias b.test.pds="bonfire --node test 'facility:pipedrive-data-synchronizer'"
-alias b.test.iam="bonfire --node test 'facility:iam'"
-alias b.test.office="bonfire --node test 'facility:office'"
-alias b.test.mpm="bonfire --node test 'facility:mail-proxy-manager'"
-alias b.test.sms="bonfire --node test 'facility:system-mail-sender'"
-alias b.test.wra1="bonfire --node test 'facility:woodpecker-rest-api AND shard:1'"
-alias b.test.wra2="bonfire --node test 'facility:woodpecker-rest-api AND shard:2'"
-alias b.test.plm="bonfire --node test 'facility:promo-links-manager'"
-alias b.test.fgd="bonfire --node test 'facility:file-generate-daemon'"
-alias b.test.bpv1="bonfire --node test 'facility:bouncer-prospect-verifier AND shard:1'"
-alias b.test.bpv2="bonfire --node test 'facility:bouncer-prospect-verifier AND shard:2'"
-alias b.test.wuc="bonfire --node test 'facility:warm-up-core'"
-alias b.test.wuw="bonfire --node test 'facility:warm-up-worker'"
-alias b.test.ods="bonfire --node test 'facility:office-data-synchronizer'"
-alias b.test.gw="bonfire --node test 'facility:gateway'"
-alias b.test.gcm="bonfire --node test 'facility:gateway-cache-manager'"
-alias b.test.scm="bonfire --node test 'facility:system-config-manager'"
-alias b.test.ucm="bonfire --node test 'facility:user-config-manager'"
-alias b.test="bonfire --node test"
-alias b.test0="bonfire --node test 'name:test'"
-alias b.test1="bonfire --node test 'name:test1'"
-alias b.test1a="bonfire --node test 'name:test1a'"
-alias b.test1b="bonfire --node test 'name:test1b'"
-alias b.test1c="bonfire --node test 'name:test1c'"
-alias b.test1d="bonfire --node test 'name:test1d'"
-alias b.test1e="bonfire --node test 'name:test1e'"
-alias b.test1f="bonfire --node test 'name:test1f'"
-alias b.test1g="bonfire --node test 'name:test1g'"
-alias b.test1h="bonfire --node test 'name:test1h'"
-alias b.test1i="bonfire --node test 'name:test1i'"
-
-
-alias ax='tmuxinator'
-alias fzf='fzf --height=10'
-alias z8='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu8.56.0.23-ca-jdk8.0.302-macosx_aarch64"'
-alias j8='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu8.56.0.23-ca-jdk8.0.302-macosx_aarch64"'
-alias z11='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu11.62.17-ca-jdk11.0.18-macosx_aarch64"'
-alias j11='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu11.62.17-ca-jdk11.0.18-macosx_aarch64"'
-alias z15='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"'
-alias j15='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu15.34.17-ca-jdk15.0.4-macosx_aarch64"'
-alias z16='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"'
-alias j16='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu16.32.15-ca-jdk16.0.2-macosx_aarch64"'
-alias z17='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"'
-alias j17='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"'
-alias z18='export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
-alias j18='export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu18.32.13-ca-jdk18.0.2.1-macosx_aarch64"'
-alias spstart='mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml"'
-alias spdebug='mvn spring-boot:run -Dcheckstyle.skip -Dspring-boot.run.jvmArguments="-Dspring.profiles.active=dev -Dlog4j.configurationFile=dev/log4j2-dev.xml -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"'
-alias wpmvn='mvn clean install -DskipTests -P fast-build-firefox-only'
-alias woodpecker_build='cd /Users/antek/project/woodpecker/woodpecker/woodpecker-shared && mvn clean install -DskipTests && cd - && cd /Users/antek/project/woodpecker/woodpecker/woodpecker-server && mvn clean install -DskipTests && cd -'
-#alias mt='mvn test -Dtest=$1'
-#alias mti='mvn verify -Dit.test=$1'
-alias dcu1='docker compose --file $DOCK/docker-compose.yml up -d'
-alias dcu2='docker compose --file $DOCK2/docker-compose.yml up -d'
-alias dcu3='docker compose --file $OMNI/docker-compose.yml up sso-login nginx-signup signup -d'
-alias dcuM1='docker compose --file $OMNI/docker-compose.yml up -d'
-alias dcuM1essential='docker compose --file $OMNI/docker-compose.yml up -d iam wra sms mpm ucm gcm'
-alias dcu1s='docker compose --file $DOCK/docker-compose.yml stop '
-alias dcu2s='docker compose --file $DOCK2/docker-compose.yml stop'
-alias dcu3s='docker compose --file $OMNI/docker-compose.yml stop sso-login nginx-signup signup'
-alias dcuM1s='docker compose --file $OMNI/docker-compose.yml stop'
-alias vim='/opt/homebrew/bin/vim'
-alias n='nvim'
-alias v='vim'
-alias copies='cd ~/project/woodpecker_copies/'
-alias line-checker='python3.9 /Users/antek/project/utilityscripts/line-checker/line-checker.py'
-alias ccd='pwd | pbcopy'
-alias gdziejava="pbpaste | grep \"\.java\" | sed 's/^.* \//\/' | sed 's/\.java.*/\.java/')"
-
-#git aliases
-alias g='git'
-alias gf='git fetch'
-alias gl='git pull'
-alias gp='git push'
-alias gco='git checkout'
-alias gcm='git commit -m'
-alias gd='git diff'
-alias gds='git diff --staged'
-alias gdl='git diff --name-only'
-alias gdt='git difftool'
-alias gdts='git difftool --staged'
-alias gdtl='git difftool --name-only'
-alias glo='git log --oneline --decorate'
-alias gs='git status'
-alias gss='git status -s'
-#alias gvim='git mergetool --no-prompt --tool=vimdiff'
-alias grc='git rebase --continue'
-alias gr='git rebase master'
-alias gra='git rebase --abort'
-alias watch='watch '
-
-# changin theme in Alacritty
-alias nnight="sed -i .log 's/cyberdream-light.toml/cyberdream.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-alias dday="sed -i .log 's/cyberdream.toml/cyberdream-light.toml/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-alias oopacity_on="sed -i .log 's/opacity = 1.0/opacity = 0.7/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias oopacity_off="sed -i .log 's/opacity = 0.7/opacity = 1.0/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias smallfont="sed -i .log 's/size = 18/size = 14/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 1/x = 2/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Light"/style = "Medium"/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-alias bigfont="sed -i .log 's/size = 14/size = 18/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/x = 2/x = 1/' $HOME/dotfiles/alacritty/.config/alacritty/alacritty.toml && sed -i .log 's/style = "Medium"/style = "Light"/' /Users/antek/dotfiles/alacritty/.config/alacritty/alacritty.toml"
-#alias solar_on="sed -i .log 's/colorscheme onedark/colorscheme solarized/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=dark/set bg=light/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-#alias solar_off="sed -i .log 's/colorscheme solarized/colorscheme onedark/g' $HOME/dotfiles/vim/.config/nvim/init.vim && sed -i .log 's/set bg=light/set bg=dark/' $HOME/dotfiles/vim/.config/nvim/init.vim"
-alias naruto='/Users/antek/Desktop/naruto/Arena-Games.app/Contents/MacOS/Arena-Games'
-alias open!='xattr -cr '
 
 #Kamila rzeczy do sprawdzania czy jest nowa wersja skryptu
 UTILS='/Users/antek/project/utilityscripts'
@@ -413,28 +201,6 @@ L() {
 }
 
 
-#kubectl, k8s, kubernetes completion
-source <(kubectl completion zsh)
-alias k='kubectl'
-alias k.ref='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker'
-alias k.ref2='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker-ref-2'
-alias k.test='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker -n woodpecker-test'
-alias k.x='kubectl --kubeconfig /Users/antek/.kube/config.woodpecker'
-alias k.moj='k.x --namespace woodpecker-privileged'
-alias k.lo='kubectl --kubeconfig /Users/antek/.kube/config'
-alias k.emt1='kubectl --kubeconfig /Users/antek/.kube/config.emt1'
-
-# universal-ctags (which is easier than normal one)
-alias ctags='/opt/homebrew/opt/universal-ctags/bin/ctags'
-
-#YouTube download and format
-alias youtube-dl='python3 /usr/local/bin/youtube-dl'
-alias youtube_download_with_format='python3 /usr/local/bin/youtube-dl -F $1'
-# a potem "-f i liczba wyboru z poprzedniej komendy"
-
-#format file to mp3
-alias format_mp3='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1  -c:v copy -c:a libmp3lame -q:a 4 $2"'
-alias format_gif='cd ~/Documents/videoToAudioCodec/ && echo -n "./ffmpeg -i $1 -pix_fmt rgb24 $2"'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
