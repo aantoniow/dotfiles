@@ -7,6 +7,9 @@ local workspace_dir = '/Users/antek/project/workspaces/' .. project_name
 local config = {}
 config.settings = {
   java = {
+    trace = { server = "off" };
+    referencesCodeLens = { enabled = false };
+    index = { maxProjectHierarchyDepth = 4};
     signatureHelp = { enabled = true };
     contentProvider = { preferred = 'fernflower' };
     format = {enabled = true};
@@ -77,8 +80,8 @@ config.cmd = {
   '-XX:GCTimeRatio=4',
   '-XX:AdaptiveSizePolicyWeight=90',
   '-Dsun.zip.disableMemoryMapping=true',
-  '-Xmx1G',
-  '-Xms100m',
+  '-Xmx2G',
+  '-Xms512m',
   '-Xlog:disable',
   '--add-opens', 'java.base/java.util=ALL-UNNAMED',
   '--add-opens', 'java.base/java.lang=ALL-UNNAMED',

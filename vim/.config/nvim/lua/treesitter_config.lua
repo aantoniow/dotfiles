@@ -1,5 +1,5 @@
 require'nvim-treesitter.configs'.setup {
-	ensure_installed = { "java", "c", "lua", "vim", "help", "query" },
+	ensure_installed = { "c", "lua", "vim", "vimdoc", "query" , "markdown"},
 	sync_install = true,
 	auto_install = true,
 	highlight = {

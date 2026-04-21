@@ -1,5 +1,5 @@
 "download vim-plug if needed
-let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+let data_dir = has('nvim') ? stdpath('data') : '~/.vim'
 if empty(glob(data_dir . '/autoload/plug.vim'))
   silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
@@ -8,8 +8,8 @@ endif
 call plug#begin()
     Plug 'mfussenegger/nvim-jdtls'
     Plug 'neovim/nvim-lspconfig'
-    Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate all'}
-    Plug 'nvim-treesitter/nvim-treesitter-textobjects'
+    "Plug 'nvim-treesitter/nvim-treesitter', { 'tag': 'v0.9.2', 'do': ':TSUpdate'}
+    "Plug 'nvim-treesitter/nvim-treesitter-textobjects'
     Plug 'junegunn/fzf.vim'
     Plug 'tpope/vim-fugitive'
     Plug 'mhinz/vim-signify'
@@ -36,7 +36,9 @@ call plug#begin()
 
 call plug#end()
 
-source $HOME/.config/nvim/plug-config/auto-cmp.lua
+"source $HOME/.config/nvim/plug-config/auto-cmp.lua
+lua require('plug-config.auto-cmp')
+"lua require('plug-config.minianimations')
 "source $HOME/.config/nvim/lua/minianimations.lua
 source $HOME/.config/nvim/lua/nvim-dap-ui.lua
 
@@ -44,19 +46,8 @@ source $HOME/.config/nvim/lua/nvim-dap-ui.lua
 " Add FZF to vim &runpath
 set rtp+=/usr/local/opt/fzf
 
-set packpath+=/Users/antek/.config/nvim
-set packpath+=/Users/antek/.config/nvim/plugged
-set packpath+=/Users/antek/.config/nvim/plug-config
-set packpath+=/Users/antek/.config/nvim/lua
-set runtimepath+=/Users/antek/.config/nvim
-set runtimepath+=/Users/antek/.config/nvim/colors
-set runtimepath+=/Users/antek/.config/nvim/plugged
-set runtimepath+=/Users/antek/.config/nvim/plug-config
-set runtimepath+=/Users/antek/.config/nvim/lua/keymaps.lua
-set runtimepath+=/Users/antek/.config/nvim/lua/solarized.lua
-set runtimepath+=/Users/antek/.config/nvim/lua
-
-lua require('treesitter_config')
+"lua require('treesitter_config')
+"autocmd VimEnter * lua require('treesitter_config')
 lua require('templates')
 " lua require('mini.animate')
 
@@ -90,7 +81,7 @@ set hidden
 "colorscheme desert
 "colorscheme monokai
 colorscheme cyberdream
-source $HOME/.config/nvim/plug-config/cyberdream.lua
+"source $HOME/.config/nvim/plug-config/cyberdream.lua
 set bg=light
 set scrolloff=10 "offset after jump (high=middle screen)
 
@@ -179,5 +170,5 @@ set shellcmdflag=-ic
 nnoremap gb :G blame<CR>
 
 " Lower level ONLY FOR DEBUGGING!
-lua vim.lsp.set_log_level("ERROR")
+lua vim.lsp.log.set_level("ERROR")
 

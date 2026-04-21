@@ -40,22 +40,32 @@ cmp.setup({
             vim.fn["UltiSnips#Anon"](args.body)
         end,
     },
+
+    window = {
+	    completion = cmp.config.window.bordered({
+		    max_width = 55,
+		    max_height = 12,
+	    }),
+	    documentation = cmp.config.window.bordered({
+		    max_width = 80,
+		    max_height = 20,
+	    }),
+    },
+
     formatting = {
+        fields = { "kind", "abbr", "menu" },
         format = function(entry, vim_item)
             -- Kind icons
             vim_item.kind = string.format("%s %s", kind_icons[vim_item.kind], vim_item.kind) --Concatonate the icons with name of the item-kind
             vim_item.menu = ({
                 nvim_lsp = "[LSP]",
-                spell = "[Spellings]",
+                spell = "[Spell]",
                 zsh = "[Zsh]",
-                buffer = "[Buffer]",
+                buffer = "[Buf]",
                 ultisnips = "[Snip]",
-                treesitter = "[Treesitter]",
-                calc = "[Calculator]",
                 nvim_lua = "[Lua]",
                 path = "[Path]",
-                nvim_lsp_signature_help = "[Signature]",
-                cmdline = "[Vim Command]"
+                cmdline = "[Cmd]"
             })[entry.source.name]
             return vim_item
         end,
@@ -79,25 +89,13 @@ cmp.setup({
     matching = {
         disallow_fuzzy_matching = false,
     },
-    sources = cmp.config.sources(
-    {
-        { name = 'nvim_lsp' },
-        -- For ultisnips users
-        { name = 'ultisnips' },
-        -- For vsnip users, uncomment the following.
-        -- { name = 'vsnip' },
-        -- For luasnip users, uncomment the following.
-        -- { name = 'luasnip' },
-        -- For snippy users, uncomment the following.
-        -- { name = 'snippy' },
-    }, {
-        { name = 'buffer' },
-    }, {
-        { name = 'nvim_lsp_signature_help' },
-    }, {
-        { name = 'path' },
-    }
-    )
+  sources = cmp.config.sources({
+    { name = "nvim_lsp" },
+    { name = "ultisnips" },
+  }, {
+    { name = "buffer" },
+    { name = "path" },
+  }),
 })
 
 vim.cmd [[
@@ -105,6 +103,7 @@ let g:UltiSnipsJumpForwardTrigger='<Tab>'
 let g:UltiSnipsJumpBackwardTrigger='<S-Tab>'
 ]]
 
+-- cmd completition
 cmp.setup.cmdline(':', {
   sources = cmp.config.sources({
     { name = 'path' },
