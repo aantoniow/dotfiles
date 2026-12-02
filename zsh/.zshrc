@@ -1,11 +1,7 @@
-#!/usr/bin/env bash
+#!/usr/bin/env zsh
 #
 echo "this is .zshrc"
-#Dodanie klucza SSH do "sesji" woodpecker
-#ssh-add -k ~/.ssh/id_ed25519
-
-#alias sshwood='ssh-add -k ~/.ssh/id_ed25519'
-#alias sshgit='ssh-add -k ~/.ssh/my_git/my_priv_git'
+typeset -U path PATH
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -23,18 +19,14 @@ GITSTATUS_LOG_LEVEL=DEBUG
 export PATH="$HOME/bin:/opt/homebrew/bin:$PATH:/Users/antek/project/sh_files" #Path to scripts and to setup bonfire properly export LC_ALL=en_US.UTF-8
 # Add Visual Studio Code (code)
 export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
-export PATH="/Library/Frameworks/Python.framework/Versions/3.9/bin:$PATH"
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export PATH="/Users/antek/go/bin:$PATH"
-export REQUESTS_CA_BUNDLE="/Users/antek/Documents/wood_thing/authority.pem"
+export PATH="/Users/antek/.local/bin:$PATH"
 
 export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"
 export JDK_HOME="/Library/Java/JavaVirtualMachines/zulu17.40.19-ca-jdk17.0.6-macosx_aarch64"
 export PATH=$JAVA_HOME/bin:$PATH
-
-# Path to your oh-my-zsh installation.
-#export TERM="xterm-256color"
 export ZSH="/Users/antek/.oh-my-zsh"
 export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
 export ECLIPSE_HOME="/Applications/Eclipse.app/Contents/Eclipse"
@@ -212,5 +204,3 @@ export FZF_COMPLETION_TRIGGER=',,'
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"

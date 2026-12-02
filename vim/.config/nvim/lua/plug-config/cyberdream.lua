@@ -21,7 +21,7 @@ require("cyberdream").setup({
     terminal_colors = true,
 
     -- Improve start up time by caching highlights. Generate cache with :CyberdreamBuildCache and clear with :CyberdreamClearCache
-    cache = true,
+    cache = false,
 
     -- Override highlight groups with your own colour values
     highlights = {
@@ -57,6 +57,5 @@ require("cyberdream").setup({
         telescope = false,
         notify = false,
         mini = false,
-        ...
     },
 })

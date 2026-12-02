@@ -58,7 +58,7 @@ cmp.setup({
             -- Kind icons
             vim_item.kind = string.format("%s %s", kind_icons[vim_item.kind], vim_item.kind) --Concatonate the icons with name of the item-kind
             vim_item.menu = ({
-                nvim_lsp = "[LSP]",
+                nvim_lsp = "[LSP-haha]",
                 spell = "[Spell]",
                 zsh = "[Zsh]",
                 buffer = "[Buf]",

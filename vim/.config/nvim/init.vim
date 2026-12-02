@@ -36,6 +36,8 @@ call plug#begin()
 
 call plug#end()
 
+let g:python3_host_prog = expand('~/.venvs/neovim/bin/python')
+
 "source $HOME/.config/nvim/plug-config/auto-cmp.lua
 lua require('plug-config.auto-cmp')
 "lua require('plug-config.minianimations')
@@ -44,7 +46,8 @@ source $HOME/.config/nvim/lua/nvim-dap-ui.lua
 
 
 " Add FZF to vim &runpath
-set rtp+=/usr/local/opt/fzf
+" set rtp+=/usr/local/opt/fzf
+set rtp+=/opt/homebrew/opt/fzf
 
 "lua require('treesitter_config')
 "autocmd VimEnter * lua require('treesitter_config')
@@ -68,7 +71,7 @@ let g:netrw_liststyle = 3
 let g:netrw_browse_split = 2
 set path=.,**
 set number
-set relativenumber
+" set relativenumber
 set hlsearch
 set autoindent
 set ignorecase
@@ -80,9 +83,10 @@ set hidden
 "theme solarized/desert -- george
 "colorscheme desert
 "colorscheme monokai
-colorscheme cyberdream
 "source $HOME/.config/nvim/plug-config/cyberdream.lua
-set bg=light
+set bg=dark
+lua require('plug-config.cyberdream')
+colorscheme cyberdream
 set scrolloff=10 "offset after jump (high=middle screen)
 
 "folding
